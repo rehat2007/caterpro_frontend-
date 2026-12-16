@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { useSearchParams } from "next/navigation";
 import { keepPreviousData, useQuery, useQueryClient } from "@tanstack/react-query";
 import { CheckCircle2, Eye, Flag, RotateCcw, Search, ShieldAlert, XCircle } from "lucide-react";
@@ -47,15 +47,6 @@ export function AdminBookings() {
   const [status, setStatus] = useState<string>(() => searchParams.get("status") ?? "all");
   const [flaggedOnly, setFlaggedOnly] = useState<boolean>(() => searchParams.get("flagged") === "true");
   const [page, setPage] = useState(1);
-
-  useEffect(() => {
-    const urlFlagged = searchParams.get("flagged") === "true";
-    const urlPayment = searchParams.get("paymentStatus");
-    if (urlFlagged) setFlaggedOnly(true);
-    if (urlPayment) setPaymentStatus(urlPayment);
-  }, [searchParams]);
-
-  useEffect(() => setPage(1), [debouncedSearch, managerId, from, to, paymentStatus, status, flaggedOnly]);
 
   const [detailBooking, setDetailBooking] = useState<Booking | null>(null);
   const [issueTarget, setIssueTarget] = useState<{ booking: Booking; action: "resolve" | "dismiss" } | null>(null);
@@ -171,9 +162,9 @@ export function AdminBookings() {
         <CardContent className="grid gap-3 p-4 sm:grid-cols-2 lg:grid-cols-6">
           <div className="relative sm:col-span-2">
             <Search className="absolute top-1/2 left-3 size-4 -translate-y-1/2 text-muted-foreground" />
-            <Input type="search" placeholder="Search by customer name..." value={search} onChange={(e) => setSearch(e.target.value)} className="h-9 w-full pl-9" />
+            <Input type="search" placeholder="Search by customer name..." value={search} onChange={(e) => { setSearch(e.target.value); setPage(1); }} className="h-9 w-full pl-9" />
           </div>
-          <Select value={managerId} onValueChange={setManagerId}>
+          <Select value={managerId} onValueChange={(value) => { setManagerId(value); setPage(1); }}>
             <SelectTrigger className="h-9 w-full" aria-label="Filter by manager"><SelectValue placeholder="Catering Manager" /></SelectTrigger>
             <SelectContent>
               <SelectItem value="all">All managers</SelectItem>
@@ -184,7 +175,7 @@ export function AdminBookings() {
               ))}
             </SelectContent>
           </Select>
-          <Select value={status} onValueChange={setStatus}>
+          <Select value={status} onValueChange={(value) => { setStatus(value); setPage(1); }}>
             <SelectTrigger className="h-9 w-full" aria-label="Filter by booking status"><SelectValue placeholder="Booking status" /></SelectTrigger>
             <SelectContent>
               <SelectItem value="all">All booking statuses</SelectItem>
@@ -193,7 +184,7 @@ export function AdminBookings() {
               ))}
             </SelectContent>
           </Select>
-          <Select value={paymentStatus} onValueChange={setPaymentStatus}>
+          <Select value={paymentStatus} onValueChange={(value) => { setPaymentStatus(value); setPage(1); }}>
             <SelectTrigger className="h-9 w-full" aria-label="Filter by payment status"><SelectValue placeholder="Payment" /></SelectTrigger>
             <SelectContent>
               <SelectItem value="all">All payment statuses</SelectItem>
@@ -203,16 +194,16 @@ export function AdminBookings() {
           </Select>
           <div className="flex items-center justify-between gap-3 rounded-lg border border-border bg-card px-3">
             <Label htmlFor="flagged-only" className="text-xs font-medium">Flagged issues only</Label>
-            <Switch id="flagged-only" checked={flaggedOnly} onCheckedChange={setFlaggedOnly} />
+            <Switch id="flagged-only" checked={flaggedOnly} onCheckedChange={(checked) => { setFlaggedOnly(checked); setPage(1); }} />
           </div>
           <div className="flex items-center gap-2 sm:col-span-2">
             <div className="flex-1">
               <Label htmlFor="event-from" className="text-[11px] text-muted-foreground">Event date from</Label>
-              <Input id="event-from" type="date" value={from} onChange={(e) => setFrom(e.target.value)} className="mt-1 h-9" />
+              <Input id="event-from" type="date" value={from} onChange={(e) => { setFrom(e.target.value); setPage(1); }} className="mt-1 h-9" />
             </div>
             <div className="flex-1">
               <Label htmlFor="event-to" className="text-[11px] text-muted-foreground">to</Label>
-              <Input id="event-to" type="date" value={to} onChange={(e) => setTo(e.target.value)} className="mt-1 h-9" />
+              <Input id="event-to" type="date" value={to} onChange={(e) => { setTo(e.target.value); setPage(1); }} className="mt-1 h-9" />
             </div>
           </div>
           {hasFilters ? (

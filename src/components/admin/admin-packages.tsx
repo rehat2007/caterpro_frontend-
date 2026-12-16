@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import Image from "next/image";
 import { keepPreviousData, useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { Eye, EyeOff, Pencil, RotateCcw, Search, ShieldAlert, Trash2 } from "lucide-react";
@@ -70,7 +70,6 @@ export function AdminPackages() {
   const [category, setCategory] = useState("all");
   const [visibility, setVisibility] = useState("all");
   const [page, setPage] = useState(1);
-  useEffect(() => setPage(1), [debouncedSearch, category, visibility]);
 
   const [viewTarget, setViewTarget] = useState<AdminPackage | null>(null);
   const [editTarget, setEditTarget] = useState<AdminPackage | null>(null);
@@ -150,11 +149,14 @@ export function AdminPackages() {
             type="search"
             placeholder="Search packages by name..."
             value={search}
-            onChange={(event) => setSearch(event.target.value)}
+            onChange={(event) => {
+              setSearch(event.target.value);
+              setPage(1);
+            }}
             className="h-10 bg-card pl-9"
           />
         </div>
-        <Select value={category} onValueChange={setCategory}>
+        <Select value={category} onValueChange={(value) => { setCategory(value); setPage(1); }}>
           <SelectTrigger className="h-10 w-full bg-card lg:w-[200px]" aria-label="Filter by category">
             <SelectValue placeholder="Category" />
           </SelectTrigger>
@@ -167,7 +169,7 @@ export function AdminPackages() {
             ))}
           </SelectContent>
         </Select>
-        <Select value={visibility} onValueChange={setVisibility}>
+        <Select value={visibility} onValueChange={(value) => { setVisibility(value); setPage(1); }}>
           <SelectTrigger className="h-10 w-full bg-card lg:w-[230px]" aria-label="Filter by visibility">
             <SelectValue placeholder="Visibility" />
           </SelectTrigger>

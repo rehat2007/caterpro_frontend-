@@ -80,7 +80,9 @@ export function AdminManagers() {
 
   const initialTab = searchParams.get("tab") === "requests" ? "requests" : "managers";
   const [tab, setTab] = useState(initialTab);
+  // Keep the tab in sync when navigating to /dashboard/admin/managers?tab=requests while mounted.
   useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- intentional sync with the URL query
     if (searchParams.get("tab") === "requests") setTab("requests");
   }, [searchParams]);
 
@@ -89,7 +91,6 @@ export function AdminManagers() {
   const debouncedSearch = useDebouncedValue(search, 400);
   const [activeFilter, setActiveFilter] = useState("all");
   const [page, setPage] = useState(1);
-  useEffect(() => setPage(1), [debouncedSearch, activeFilter]);
 
   const [detailManager, setDetailManager] = useState<ManagerItem | null>(null);
   const [statusTarget, setStatusTarget] = useState<ManagerItem | null>(null);
@@ -269,11 +270,14 @@ export function AdminManagers() {
                     type="search"
                     placeholder="Search by name or email..."
                     value={search}
-                    onChange={(event) => setSearch(event.target.value)}
+                    onChange={(event) => {
+                      setSearch(event.target.value);
+                      setPage(1);
+                    }}
                     className="h-9 w-full pl-9 sm:w-[230px]"
                   />
                 </div>
-                <Select value={activeFilter} onValueChange={setActiveFilter}>
+                <Select value={activeFilter} onValueChange={(value) => { setActiveFilter(value); setPage(1); }}>
                   <SelectTrigger className="h-9 w-full sm:w-[150px]" aria-label="Filter by account status">
                     <SelectValue />
                   </SelectTrigger>

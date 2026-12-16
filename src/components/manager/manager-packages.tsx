@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { keepPreviousData, useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
@@ -49,10 +49,6 @@ export function ManagerPackages() {
   const [category, setCategory] = useState("all");
   const [status, setStatus] = useState("all");
   const [page, setPage] = useState(1);
-
-  useEffect(() => {
-    setPage(1);
-  }, [debouncedSearch, category, status]);
 
   const [menuPackage, setMenuPackage] = useState<CateringPackage | null>(null);
   const [deleteTarget, setDeleteTarget] = useState<CateringPackage | null>(null);
@@ -143,11 +139,14 @@ export function ManagerPackages() {
             type="search"
             placeholder="Search your packages by name..."
             value={search}
-            onChange={(event) => setSearch(event.target.value)}
+            onChange={(event) => {
+              setSearch(event.target.value);
+              setPage(1);
+            }}
             className="h-10 bg-card pl-9"
           />
         </div>
-        <Select value={category} onValueChange={setCategory}>
+        <Select value={category} onValueChange={(value) => { setCategory(value); setPage(1); }}>
           <SelectTrigger className="h-10 w-full bg-card sm:w-[200px]" aria-label="Filter by category">
             <SelectValue placeholder="Category" />
           </SelectTrigger>
@@ -160,7 +159,7 @@ export function ManagerPackages() {
             ))}
           </SelectContent>
         </Select>
-        <Select value={status} onValueChange={setStatus}>
+        <Select value={status} onValueChange={(value) => { setStatus(value); setPage(1); }}>
           <SelectTrigger className="h-10 w-full bg-card sm:w-[160px]" aria-label="Filter by status">
             <SelectValue placeholder="Status" />
           </SelectTrigger>

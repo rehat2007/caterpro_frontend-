@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { keepPreviousData, useQuery } from "@tanstack/react-query";
 import { CheckCircle2, Clock, Eye, ReceiptText, RotateCcw, Search, Wallet, XCircle } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -37,10 +37,6 @@ export function AdminTransactions() {
   const debouncedSearch = useDebouncedValue(search, 400);
   const [page, setPage] = useState(1);
   const [detailTx, setDetailTx] = useState<Transaction | null>(null);
-
-  useEffect(() => {
-    setPage(1);
-  }, [status, debouncedSearch]);
 
   const summaryQuery = useQuery({
     queryKey: ["admin-transactions-summary"],
@@ -105,11 +101,14 @@ export function AdminTransactions() {
                 type="search"
                 placeholder="Search transaction ID, booking or customer..."
                 value={search}
-                onChange={(event) => setSearch(event.target.value)}
+                onChange={(event) => {
+                  setSearch(event.target.value);
+                  setPage(1);
+                }}
                 className="h-9 w-full pl-9 sm:w-[290px]"
               />
             </div>
-            <Select value={status} onValueChange={setStatus}>
+            <Select value={status} onValueChange={(value) => { setStatus(value); setPage(1); }}>
               <SelectTrigger className="h-9 w-full sm:w-[170px]" aria-label="Filter transactions by status">
                 <SelectValue />
               </SelectTrigger>

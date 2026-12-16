@@ -64,9 +64,11 @@ export function PackagesBrowser({
 
   // Keep local inputs in sync when the URL changes elsewhere (back button, clear filters...).
   useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- intentional sync of the search input with the URL
     setSearchInput(urlSearch);
   }, [urlSearch]);
   useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- intentional sync of the price inputs with the URL
     setMinInput(minPrice);
     setMaxInput(maxPrice);
   }, [minPrice, maxPrice]);

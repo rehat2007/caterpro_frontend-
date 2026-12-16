@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { keepPreviousData, useQuery } from "@tanstack/react-query";
 import { Clock, Eye, ReceiptText, Wallet, XCircle, CheckCircle2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -35,10 +35,6 @@ export function ManagerPayments() {
   const [page, setPage] = useState(1);
   const [detailTx, setDetailTx] = useState<Transaction | null>(null);
   const [detailBooking, setDetailBooking] = useState<Booking | null>(null);
-
-  useEffect(() => {
-    setPage(1);
-  }, [status]);
 
   const queryString = `page=${page}&limit=8${status !== "all" ? `&status=${status}` : ""}`;
   const paymentsQuery = useQuery({
@@ -128,7 +124,7 @@ export function ManagerPayments() {
       <Card className="mt-6 gap-0 py-0">
         <CardHeader className="flex flex-col gap-3 border-b border-border px-5 py-4 sm:flex-row sm:items-center sm:justify-between">
           <CardTitle className="text-base">Transaction History</CardTitle>
-          <Select value={status} onValueChange={setStatus}>
+          <Select value={status} onValueChange={(value) => { setStatus(value); setPage(1); }}>
             <SelectTrigger className="h-9 w-full sm:w-[180px]" aria-label="Filter transactions by status">
               <SelectValue />
             </SelectTrigger>

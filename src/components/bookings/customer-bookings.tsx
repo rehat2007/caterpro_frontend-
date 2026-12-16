@@ -37,6 +37,7 @@ export function CustomerBookings() {
   useEffect(() => {
     const fromUrl = searchParams.get("status");
     if (fromUrl && STATUS_OPTIONS.some(([value]) => value === fromUrl)) {
+      // eslint-disable-next-line react-hooks/set-state-in-effect -- intentional sync with the ?status= URL param
       setStatus(fromUrl);
       setPage(1);
     }

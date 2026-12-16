@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { keepPreviousData, useQuery, useQueryClient } from "@tanstack/react-query";
 import { Check, ClipboardList, Eye, Search, X } from "lucide-react";
 import { toast } from "sonner";
@@ -60,10 +60,6 @@ export function ManagerBookings() {
   const [search, setSearch] = useState("");
   const debouncedSearch = useDebouncedValue(search, 400);
   const [page, setPage] = useState(1);
-
-  useEffect(() => {
-    setPage(1);
-  }, [status, debouncedSearch]);
 
   const [detailBooking, setDetailBooking] = useState<Booking | null>(null);
   const [acceptTarget, setAcceptTarget] = useState<Booking | null>(null);
@@ -165,11 +161,14 @@ export function ManagerBookings() {
                 type="search"
                 placeholder="Search by customer name..."
                 value={search}
-                onChange={(event) => setSearch(event.target.value)}
+                onChange={(event) => {
+                  setSearch(event.target.value);
+                  setPage(1);
+                }}
                 className="h-9 w-full pl-9 sm:w-[230px]"
               />
             </div>
-            <Select value={status} onValueChange={setStatus}>
+            <Select value={status} onValueChange={(value) => { setStatus(value); setPage(1); }}>
               <SelectTrigger className="h-9 w-full sm:w-[180px]" aria-label="Filter by status">
                 <SelectValue />
               </SelectTrigger>

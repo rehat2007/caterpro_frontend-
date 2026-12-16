@@ -522,7 +522,7 @@ export function CustomerBookingDetails({ id }: { id: string }) {
               ) : null}
               <p className="rounded-lg bg-muted/70 p-2.5 text-xs leading-relaxed text-muted-foreground">
                 <FileText className="mr-1 inline size-3.5 text-saffron" />
-                Total is calculated on the server from the package's fixed price per person × guest count.
+                Total is calculated on the server from the package&apos;s fixed price per person × guest count.
               </p>
             </CardContent>
           </Card>

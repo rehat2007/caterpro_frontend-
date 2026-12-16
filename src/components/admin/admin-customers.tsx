@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { keepPreviousData, useQuery, useQueryClient } from "@tanstack/react-query";
 import { Eye, Search, ShieldCheck, UserCog, UserRound } from "lucide-react";
 import { toast } from "sonner";
@@ -56,10 +56,6 @@ export function AdminCustomers() {
   const [search, setSearch] = useState("");
   const debouncedSearch = useDebouncedValue(search, 400);
   const [page, setPage] = useState(1);
-
-  useEffect(() => {
-    setPage(1);
-  }, [debouncedSearch]);
 
   const [detailUser, setDetailUser] = useState<AdminUser | null>(null);
   const [roleTarget, setRoleTarget] = useState<AdminUser | null>(null);
@@ -132,7 +128,10 @@ export function AdminCustomers() {
               type="search"
               placeholder="Search customers by name or email..."
               value={search}
-              onChange={(event) => setSearch(event.target.value)}
+              onChange={(event) => {
+                setSearch(event.target.value);
+                setPage(1);
+              }}
               className="h-9 w-full pl-9 sm:w-[280px]"
             />
           </div>
