@@ -5,6 +5,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { ArrowLeft, LogOut, Menu } from "lucide-react";
 import { BrandLogo } from "@/components/shared/brand-logo";
+import { NotificationBell } from "@/components/dashboard/notification-bell";
 import { Button } from "@/components/ui/button";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Badge } from "@/components/ui/badge";
@@ -135,7 +136,7 @@ export function DashboardShell({ role, user, children }: DashboardShellProps) {
           </div>
 
           <div className="flex items-center gap-2">
-            {/* NotificationBell is added here in the notifications phase */}
+            <NotificationBell />
             <DropdownMenu>
               <DropdownMenuTrigger asChild>
                 <button
