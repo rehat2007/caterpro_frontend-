@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { ArrowRight, ChevronDown, MessageCircleQuestion } from "lucide-react";
+import { ArrowRight, ChevronDown } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Reveal } from "@/components/shared/reveal";
 import { SectionHeading } from "@/components/shared/section-heading";
@@ -46,102 +46,79 @@ const FAQS = [
   },
 ];
 
-/** Home page FAQ: split layout with an animated accordion. */
+/** Home page FAQ: sticky heading column + a quiet rule-separated accordion. */
 export function FaqSection() {
   const [openIndex, setOpenIndex] = useState<number | null>(0);
 
   return (
-    <section className="bg-card/50 py-16 sm:py-20">
-      <div className="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="grid gap-10 lg:grid-cols-[0.85fr_1.15fr] lg:gap-14">
-          {/* Left: heading + help card */}
-          <div>
-            <Reveal>
-              <SectionHeading
-                align="left"
-                eyebrow="Good to know"
-                title="Frequently Asked Questions"
-                description="Everything you need to know about booking, paying and reviewing catering on CaterPro."
-              />
-            </Reveal>
-
-            <Reveal delay={0.1}>
-              <div className="mt-8 flex flex-col gap-4 rounded-3xl border border-border bg-card p-6 shadow-sm sm:flex-row sm:items-center">
-                <span className="flex size-12 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-accent to-secondary text-paprika ring-1 ring-saffron/20">
-                  <MessageCircleQuestion className="size-5" />
-                </span>
-                <div className="flex-1">
-                  <p className="font-heading text-lg font-semibold">Still have questions?</p>
-                  <p className="mt-0.5 text-sm text-muted-foreground">
-                    Our team usually replies within one business day.
-                  </p>
-                </div>
-                <Button asChild variant="outline" className="shrink-0">
-                  <Link href="/contact">
-                    Contact us <ArrowRight />
-                  </Link>
-                </Button>
-              </div>
-            </Reveal>
+    <section className="border-y border-border bg-secondary/40 py-16 sm:py-20">
+      <div className="mx-auto grid w-full max-w-7xl gap-10 px-4 sm:px-6 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16 lg:px-8">
+        {/* Left: heading + contact */}
+        <Reveal>
+          <div className="lg:sticky lg:top-24">
+            <SectionHeading
+              align="left"
+              eyebrow="Good to know"
+              title="Frequently Asked Questions"
+              description="Everything you need to know about booking, paying and reviewing catering on CaterPro."
+            />
+            <div className="mt-6 rounded-xl border border-border bg-card p-4">
+              <p className="text-sm font-semibold">Still have questions?</p>
+              <p className="mt-1 text-[13px] leading-relaxed text-muted-foreground">
+                Our team usually replies within one business day.
+              </p>
+              <Button asChild variant="outline" size="sm" className="mt-3">
+                <Link href="/contact">
+                  Contact us <ArrowRight />
+                </Link>
+              </Button>
+            </div>
           </div>
+        </Reveal>
 
-          {/* Right: accordion */}
-          <Reveal delay={0.08}>
-            <div className="space-y-3">
-              {FAQS.map((faq, index) => {
-                const open = openIndex === index;
-                return (
+        {/* Right: accordion */}
+        <Reveal delay={0.06}>
+          <div className="border-t border-border">
+            {FAQS.map((faq, index) => {
+              const open = openIndex === index;
+              return (
+                <div key={faq.question} className="border-b border-border">
+                  <button
+                    type="button"
+                    onClick={() => setOpenIndex(open ? null : index)}
+                    aria-expanded={open}
+                    className="flex w-full items-baseline gap-4 py-4 text-left"
+                  >
+                    <span className="w-6 shrink-0 text-[11px] font-semibold text-muted-foreground tabular-nums">
+                      {String(index + 1).padStart(2, "0")}
+                    </span>
+                    <span className="flex-1 text-[15px] leading-snug font-semibold tracking-tight">
+                      {faq.question}
+                    </span>
+                    <ChevronDown
+                      className={cn(
+                        "size-4 shrink-0 translate-y-0.5 text-muted-foreground transition-transform duration-200",
+                        open && "rotate-180 text-foreground"
+                      )}
+                    />
+                  </button>
                   <div
-                    key={faq.question}
                     className={cn(
-                      "overflow-hidden rounded-2xl border bg-card transition-all duration-300",
-                      open
-                        ? "border-saffron/50 shadow-warm-sm"
-                        : "border-border hover:border-saffron/30"
+                      "grid transition-all duration-200 ease-out",
+                      open ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0"
                     )}
                   >
-                    <button
-                      type="button"
-                      onClick={() => setOpenIndex(open ? null : index)}
-                      aria-expanded={open}
-                      className="flex w-full items-center justify-between gap-4 px-5 py-4 text-left"
-                    >
-                      <span className="flex items-center gap-3">
-                        <span
-                          className={cn(
-                            "flex size-7 shrink-0 items-center justify-center rounded-lg font-heading text-xs font-semibold transition-colors",
-                            open ? "bg-saffron text-espresso" : "bg-accent text-paprika"
-                          )}
-                        >
-                          {String(index + 1).padStart(2, "0")}
-                        </span>
-                        <span className="text-sm font-semibold sm:text-base">{faq.question}</span>
-                      </span>
-                      <ChevronDown
-                        className={cn(
-                          "size-4 shrink-0 text-muted-foreground transition-transform duration-300",
-                          open && "rotate-180 text-saffron"
-                        )}
-                      />
-                    </button>
-                    <div
-                      className={cn(
-                        "grid transition-all duration-300 ease-out",
-                        open ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0"
-                      )}
-                    >
-                      <div className="overflow-hidden">
-                        <p className="px-5 pb-5 pl-[3.75rem] text-sm leading-relaxed text-muted-foreground">
-                          {faq.answer}
-                        </p>
-                      </div>
+                    <div className="overflow-hidden">
+                      <p className="pr-6 pb-5 pl-10 text-sm leading-relaxed text-muted-foreground">
+                        {faq.answer}
+                      </p>
                     </div>
                   </div>
-                );
-              })}
-            </div>
-          </Reveal>
-        </div>
+                </div>
+              );
+            })}
+          </div>
+        </Reveal>
       </div>
     </section>
   );

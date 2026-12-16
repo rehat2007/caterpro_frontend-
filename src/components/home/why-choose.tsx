@@ -6,7 +6,6 @@ import {
   MessagesSquare,
   ReceiptText,
   ShieldCheck,
-  Sparkles,
   UtensilsCrossed,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -46,71 +45,63 @@ const BENEFITS = [
   },
 ];
 
-/** "Why Choose CaterPro?" — five benefit cards + one conversion card. */
+/** "Why Choose CaterPro?" — sticky heading column + a quiet list of reasons. */
 export function WhyChoose() {
   return (
-    <section className="py-16 sm:py-20">
-      <div className="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
+    <section className="border-y border-border bg-secondary/40 py-16 sm:py-20">
+      <div className="mx-auto grid w-full max-w-7xl gap-10 px-4 sm:px-6 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16 lg:px-8">
         <Reveal>
-          <SectionHeading
-            eyebrow="The CaterPro difference"
-            title="Why Choose CaterPro?"
-            description="We take the stress out of booking caterers so you can focus on your guests."
-          />
+          <div className="lg:sticky lg:top-24">
+            <SectionHeading
+              align="left"
+              eyebrow="The CaterPro difference"
+              title="Why Choose CaterPro?"
+              description="We take the stress out of booking caterers so you can focus on your guests."
+            />
+            <Button asChild variant="outline" className="mt-6">
+              <Link href="/packages">
+                Browse packages <ArrowRight />
+              </Link>
+            </Button>
+          </div>
         </Reveal>
 
-        <div className="mt-14 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
-          {BENEFITS.map((benefit, index) => {
-            const Icon = benefit.icon;
-            return (
-              <Reveal key={benefit.title} delay={index * 0.06} className="h-full">
-                <article className="group relative flex h-full flex-col overflow-hidden rounded-3xl border border-border bg-card p-6 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-saffron/40 hover:shadow-warm-sm">
-                  <span className="flex size-12 items-center justify-center rounded-2xl bg-gradient-to-br from-accent to-secondary text-paprika ring-1 ring-saffron/20 transition-transform duration-300 group-hover:scale-105">
-                    <Icon className="size-5" />
-                  </span>
-                  <h3 className="mt-5 text-lg font-semibold tracking-tight">{benefit.title}</h3>
-                  <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-                    {benefit.description}
-                  </p>
-                  <span
-                    aria-hidden="true"
-                    className="mt-5 block h-1 w-8 rounded-full bg-border transition-all duration-300 group-hover:w-14 group-hover:bg-saffron"
-                  />
-                </article>
-              </Reveal>
-            );
-          })}
+        <div>
+          <ul className="border-t border-border">
+            {BENEFITS.map((benefit, index) => {
+              const Icon = benefit.icon;
+              return (
+                <Reveal key={benefit.title} delay={index * 0.05}>
+                  <li className="flex gap-4 border-b border-border py-5">
+                    <span className="mt-0.5 flex size-9 shrink-0 items-center justify-center rounded-lg border border-border bg-card text-paprika">
+                      <Icon className="size-4" />
+                    </span>
+                    <div>
+                      <h3 className="text-[15px] font-semibold tracking-tight">{benefit.title}</h3>
+                      <p className="mt-1 text-sm leading-relaxed text-muted-foreground">
+                        {benefit.description}
+                      </p>
+                    </div>
+                  </li>
+                </Reveal>
+              );
+            })}
+          </ul>
 
-          <Reveal delay={0.36} className="h-full">
-            <article className="relative flex h-full flex-col justify-between overflow-hidden rounded-3xl bg-espresso p-6 text-cream shadow-warm-sm">
-              {/* Decorative glow + dots */}
-              <div className="pointer-events-none absolute -top-16 -right-16 size-56 rounded-full bg-saffron/25 blur-3xl" />
-              <div className="pattern-dots pointer-events-none absolute right-5 bottom-5 size-24 text-cream/15" />
-
-              <div className="relative">
-                <span className="flex size-12 items-center justify-center rounded-2xl bg-saffron text-espresso">
-                  <MessagesSquare className="size-5" />
+          <Reveal delay={0.2}>
+            <div className="mt-6 flex flex-col gap-4 rounded-xl border border-border bg-card p-5 sm:flex-row sm:items-center sm:justify-between">
+              <div className="flex items-start gap-3.5">
+                <span className="flex size-9 shrink-0 items-center justify-center rounded-lg bg-accent text-saffron">
+                  <MessagesSquare className="size-4" />
                 </span>
-                <p className="mt-5 inline-flex items-center gap-1.5 text-[11px] font-semibold tracking-[0.18em] text-saffron uppercase">
-                  <Sparkles className="size-3.5" /> AI Catering Assistant
-                </p>
-                <h3 className="mt-1.5 font-heading text-2xl font-semibold tracking-tight">
-                  Still deciding on a menu?
-                </h3>
-                <p className="mt-2 text-sm leading-relaxed text-cream/70">
-                  Tell our AI Catering Assistant your event type, guest count and budget — it
-                  suggests packages from our live catalog that actually fit.
-                </p>
+                <div>
+                  <p className="text-[15px] font-semibold tracking-tight">Not sure which menu fits your event?</p>
+                  <p className="mt-1 text-sm leading-relaxed text-muted-foreground">
+                    Ask the AI Catering Assistant in the corner — it recommends from live package data only.
+                  </p>
+                </div>
               </div>
-              <Button
-                asChild
-                className="relative mt-6 h-10 w-fit bg-saffron px-5 text-espresso shadow-none hover:bg-saffron/90"
-              >
-                <Link href="/packages">
-                  Browse packages <ArrowRight />
-                </Link>
-              </Button>
-            </article>
+            </div>
           </Reveal>
         </div>
       </div>

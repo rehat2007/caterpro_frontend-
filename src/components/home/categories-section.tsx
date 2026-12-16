@@ -42,55 +42,68 @@ export function CategoriesSection() {
   if (isError || (!isPending && (!data || data.length === 0))) return null;
 
   return (
-    <section className="bg-card/50 py-16 sm:py-20">
+    <section className="py-16 sm:py-20">
       <div className="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
         <Reveal>
           <SectionHeading
-            eyebrow="Something for every occasion"
+            align="left"
+            eyebrow="Browse by occasion"
             title="Popular Catering Categories"
-            description="From grand weddings to relaxed family gatherings — find a catering style that fits your event."
+            description="From grand weddings to relaxed family gatherings — start with the kind of event you're planning."
           />
         </Reveal>
 
-        <div className="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {isPending
             ? Array.from({ length: 5 }).map((_, index) => (
-                <Skeleton key={index} className="aspect-[4/3] w-full rounded-2xl" />
+                <div key={index} className="overflow-hidden rounded-xl border border-border bg-card">
+                  <Skeleton className="aspect-[16/10] w-full rounded-none" />
+                  <div className="space-y-2 p-4">
+                    <Skeleton className="h-4 w-1/2" />
+                    <Skeleton className="h-3 w-3/4" />
+                  </div>
+                </div>
               ))
             : data!.map((category, index) => {
                 const Icon = ICON_MAP[category.icon ?? ""] ?? UtensilsCrossed;
                 return (
-                  <Reveal key={category._id} delay={index * 0.06} className="h-full">
+                  <Reveal key={category._id} delay={index * 0.05} className="h-full">
                     <Link
                       href={`/packages?category=${category.slug}`}
-                      className="group relative flex aspect-[4/3] flex-col justify-end overflow-hidden rounded-3xl border border-border bg-espresso p-6 text-cream shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-warm-sm"
+                      className="group flex h-full flex-col overflow-hidden rounded-xl border border-border bg-card transition-colors hover:border-foreground/25"
                     >
-                      {category.image ? (
-                        <Image
-                          src={category.image}
-                          alt={category.name}
-                          fill
-                          sizes="(max-width: 768px) 100vw, 33vw"
-                          className="object-cover opacity-70 transition-transform duration-700 group-hover:scale-110"
-                        />
-                      ) : null}
-                      <div className="absolute inset-0 bg-gradient-to-t from-espresso via-espresso/40 to-transparent" />
+                      <div className="relative aspect-[16/10] overflow-hidden bg-muted">
+                        {category.image ? (
+                          <Image
+                            src={category.image}
+                            alt={category.name}
+                            fill
+                            sizes="(max-width: 768px) 100vw, 33vw"
+                            className="object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+                          />
+                        ) : (
+                          <div className="flex h-full w-full items-center justify-center bg-accent text-saffron">
+                            <Icon className="size-8" />
+                          </div>
+                        )}
+                        <span className="absolute top-3 left-3 flex size-8 items-center justify-center rounded-lg bg-card/95 text-espresso">
+                          <Icon className="size-4" />
+                        </span>
+                      </div>
 
-                      <span className="absolute top-5 left-5 flex size-11 items-center justify-center rounded-xl bg-cream/15 text-saffron ring-1 ring-cream/20 backdrop-blur">
-                        <Icon className="size-5" />
-                      </span>
-                      <span className="absolute top-5 right-5 flex size-9 items-center justify-center rounded-full bg-cream/15 text-cream opacity-0 backdrop-blur transition-opacity group-hover:opacity-100">
-                        <ArrowUpRight className="size-4" />
-                      </span>
-
-                      <div className="relative">
-                        <h3 className="font-heading text-xl font-semibold">{category.name}</h3>
-                        <p className="mt-1 line-clamp-2 text-sm text-cream/75">
-                          {category.description || "Explore packages for this occasion."}
-                        </p>
-                        <p className="mt-2 text-xs font-medium tracking-wide text-saffron uppercase">
-                          {category.packageCount ?? 0} {(category.packageCount ?? 0) === 1 ? "package" : "packages"}
-                        </p>
+                      <div className="flex flex-1 items-start justify-between gap-3 p-4">
+                        <div className="min-w-0">
+                          <h3 className="text-[15px] font-semibold tracking-tight">{category.name}</h3>
+                          <p className="mt-1 line-clamp-2 text-[13px] leading-relaxed text-muted-foreground">
+                            {category.description || "Explore packages for this occasion."}
+                          </p>
+                        </div>
+                        <div className="flex shrink-0 flex-col items-end gap-1.5">
+                          <ArrowUpRight className="size-4 text-muted-foreground transition-colors group-hover:text-foreground" />
+                          <span className="text-[11px] font-medium whitespace-nowrap text-muted-foreground">
+                            {category.packageCount ?? 0} {(category.packageCount ?? 0) === 1 ? "package" : "packages"}
+                          </span>
+                        </div>
                       </div>
                     </Link>
                   </Reveal>
