@@ -137,7 +137,16 @@ export interface Booking {
   status: BookingStatus;
   paymentStatus: PaymentStatus;
   rejectionReason?: string;
+  cancellationReason?: string;
   statusHistory?: BookingStatusHistoryEntry[];
+  issue?: {
+    isFlagged: boolean;
+    reason: string;
+    status: "none" | "open" | "resolved" | "dismissed";
+    resolutionNote?: string;
+    reportedAt?: string;
+    resolvedAt?: string;
+  };
   paidAt?: string;
   createdAt: string;
   updatedAt: string;
@@ -147,12 +156,28 @@ export interface Transaction {
   _id: string;
   transactionId: string;
   bookingId: string;
+  bookingCode?: string;
+  packageName?: string;
+  customerName?: string;
   amountBDT: number;
   chargedAmountUsd?: number;
+  exchangeRate?: number;
   currency?: string;
   status: TransactionStatus;
   method?: string;
+  failureReason?: string;
   paidAt?: string;
+  createdAt: string;
+}
+
+export interface Review {
+  _id: string;
+  bookingId: string;
+  rating: number;
+  comment: string;
+  customerName: string;
+  customerImage?: string;
+  packageName?: string;
   createdAt: string;
 }
 
