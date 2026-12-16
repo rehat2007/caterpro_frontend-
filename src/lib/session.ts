@@ -1,18 +1,11 @@
 import { headers } from "next/headers";
 import { redirect } from "next/navigation";
 import { auth, type AuthSession } from "./auth";
+import type { AppUser } from "./app-user";
 import type { UserRole } from "@/types";
 
-/** Shape of the signed-in user we pass to client components. */
-export interface AppUser {
-  id: string;
-  name: string;
-  email: string;
-  image: string | null;
-  role: UserRole;
-  isActive: boolean;
-  phone: string;
-}
+export type { AppUser } from "./app-user";
+export { safeNextPath } from "./app-user";
 
 /** Read the Better Auth session on the server (cookies are first-party on this domain). */
 export async function getServerSession(): Promise<AuthSession | null> {
@@ -60,14 +53,4 @@ export async function requireRole(role: UserRole): Promise<AuthSession> {
   if (role === "manager" && !user.isActive) redirect("/unauthorized?reason=deactivated");
 
   return session;
-}
-
-/**
- * Only allow internal redirect targets ("/packages/abc").
- * Blocks open redirects such as "//evil.com" or "https://evil.com".
- */
-export function safeNextPath(next: string | null | undefined): string | null {
-  if (!next) return null;
-  if (!next.startsWith("/") || next.startsWith("//")) return null;
-  return next;
 }

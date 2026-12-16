@@ -16,7 +16,7 @@ import { authClient, signUp } from "@/lib/auth-client";
 import { clearTokenCache } from "@/lib/api";
 import { getAuthErrorMessage } from "@/lib/auth-errors";
 import { registerSchema, type RegisterValues } from "@/lib/validations/auth";
-import { safeNextPath } from "@/lib/session";
+import { safeNextPath } from "@/lib/app-user";
 
 /** Create a new Customer account (name, email, phone, password + Google). */
 export function RegisterForm() {

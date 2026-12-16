@@ -22,7 +22,7 @@ import { ROLE_HOME } from "@/lib/constants";
 import { getInitials } from "@/lib/format";
 import { cn } from "@/lib/utils";
 import { useLogout } from "@/hooks/use-logout";
-import type { AppUser } from "@/lib/session";
+import type { AppUser } from "@/lib/app-user";
 
 interface DashboardShellProps {
   role: AppUser["role"];

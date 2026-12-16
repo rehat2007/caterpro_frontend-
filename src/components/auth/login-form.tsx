@@ -17,7 +17,7 @@ import { clearTokenCache } from "@/lib/api";
 import { getAuthErrorMessage } from "@/lib/auth-errors";
 import { loginSchema, type LoginValues } from "@/lib/validations/auth";
 import { ROLE_HOME } from "@/lib/constants";
-import { safeNextPath } from "@/lib/session";
+import { safeNextPath } from "@/lib/app-user";
 import type { UserRole } from "@/types";
 
 /** Email/password + Google sign-in form. Routes the user by role (or `?next=`). */

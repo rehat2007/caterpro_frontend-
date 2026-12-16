@@ -8,7 +8,7 @@ import { BrandLogo } from "@/components/shared/brand-logo";
 import { authClient } from "@/lib/auth-client";
 import { clearTokenCache } from "@/lib/api";
 import { ROLE_HOME } from "@/lib/constants";
-import { safeNextPath } from "@/lib/session";
+import { safeNextPath } from "@/lib/app-user";
 import type { UserRole } from "@/types";
 
 /**
