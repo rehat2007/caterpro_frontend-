@@ -83,7 +83,7 @@ export function WishlistButton({ packageId, variant = "icon", className }: Wishl
       aria-label={saved ? "Remove from wishlist" : "Save to wishlist"}
       title={saved ? "Remove from wishlist" : "Save to wishlist"}
       className={cn(
-        "flex size-9 items-center justify-center rounded-full border border-border bg-card/95 shadow-sm backdrop-blur transition-colors hover:bg-accent",
+        "flex size-8 items-center justify-center rounded-lg border border-border bg-card/95 shadow-sm transition-colors hover:bg-muted",
         className
       )}
     >

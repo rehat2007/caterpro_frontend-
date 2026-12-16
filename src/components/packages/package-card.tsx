@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, BadgeCheck, Users } from "lucide-react";
+import { BadgeCheck, Users } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { StarRating } from "@/components/shared/star-rating";
@@ -16,7 +16,7 @@ export function PackageCard({ pkg }: { pkg: CateringPackage }) {
   const href = `/packages/${pkg._id}`;
 
   return (
-    <article className="group flex h-full flex-col overflow-hidden rounded-3xl border border-border bg-card shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-saffron/40 hover:shadow-warm-sm">
+    <article className="group flex h-full flex-col overflow-hidden rounded-xl border border-border bg-card transition-colors duration-200 hover:border-foreground/25">
       <div className="relative">
         <Link href={href} className="relative block aspect-[16/10] overflow-hidden bg-muted">
           <Image
@@ -24,61 +24,55 @@ export function PackageCard({ pkg }: { pkg: CateringPackage }) {
             alt={pkg.name}
             fill
             sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
-            className="object-cover transition-transform duration-700 group-hover:scale-110"
+            className="object-cover transition-transform duration-500 group-hover:scale-[1.03]"
           />
-          <span className="pointer-events-none absolute inset-0 bg-gradient-to-t from-espresso/45 via-transparent to-transparent" />
         </Link>
-        <div className="pointer-events-none absolute top-3 left-3 flex flex-wrap gap-1.5">
-          {pkg.category ? (
-            <Badge className="border-0 bg-espresso/90 text-cream shadow-sm backdrop-blur hover:bg-espresso">
-              {pkg.category.name}
-            </Badge>
-          ) : null}
-          {pkg.isFeatured ? (
-            <Badge className="border-0 bg-saffron text-espresso shadow-sm hover:bg-saffron">Featured</Badge>
-          ) : null}
-        </div>
+        {pkg.isFeatured ? (
+          <Badge className="absolute top-3 left-3 border-0 bg-espresso/90 text-cream hover:bg-espresso">
+            Featured
+          </Badge>
+        ) : null}
         {/* Wishlist heart (customers only — the button renders nothing for other roles) */}
         <WishlistButton packageId={pkg._id} className="absolute top-3 right-3 z-10" />
-        {/* Price tag on the image */}
-        <div className="pointer-events-none absolute bottom-3 left-3 rounded-xl bg-card/95 px-3 py-1.5 shadow-sm backdrop-blur">
-          <span className="font-heading text-base font-semibold tracking-tight text-espresso">
-            {formatBDT(pkg.pricePerPerson)}
-          </span>
-          <span className="text-[11px] font-medium text-muted-foreground"> / person</span>
-        </div>
       </div>
 
       <div className="flex flex-1 flex-col p-5">
-        <div className="flex items-start justify-between gap-2">
-          <h3 className="line-clamp-1 font-heading text-lg font-semibold tracking-tight">
-            {pkg.name}
-          </h3>
+        <div className="flex items-center justify-between gap-2 text-xs">
+          <span className="truncate font-medium text-paprika">
+            {pkg.category?.name ?? "Catering"}
+          </span>
           {pkg.ratingCount > 0 ? (
-            <StarRating value={pkg.ratingAvg} showValue className="shrink-0 pt-1" />
+            <StarRating value={pkg.ratingAvg} showValue className="shrink-0" />
           ) : null}
         </div>
 
+        <h3 className="mt-1.5 line-clamp-1 font-heading text-[17px] font-semibold tracking-tight">
+          {pkg.name}
+        </h3>
+
         {pkg.manager?.businessName ? (
-          <p className="mt-1 flex items-center gap-1 text-xs font-medium text-muted-foreground">
+          <p className="mt-1 flex items-center gap-1 text-xs text-muted-foreground">
             <BadgeCheck className="size-3.5 shrink-0 text-sage" />
             <span className="truncate">{pkg.manager.businessName}</span>
           </p>
         ) : null}
 
-        <p className="mt-2 line-clamp-2 min-h-[2.6rem] text-sm leading-relaxed text-muted-foreground">
+        <p className="mt-2 line-clamp-2 min-h-[2.5rem] text-[13px] leading-relaxed text-muted-foreground">
           {pkg.description}
         </p>
 
-        <div className="mt-auto flex items-end justify-between gap-3 border-t border-border/70 pt-4">
-          <p className="flex items-center gap-1.5 text-xs font-medium text-muted-foreground">
-            <Users className="size-3.5 text-saffron" /> Min. {pkg.minGuests} guests
-          </p>
+        <div className="mt-auto flex items-end justify-between gap-3 border-t border-border pt-4">
+          <div>
+            <p className="font-heading text-[1.15rem] leading-none font-semibold tracking-tight text-espresso tabular-nums">
+              {formatBDT(pkg.pricePerPerson)}
+              <span className="font-sans text-[11px] font-normal text-muted-foreground"> / person</span>
+            </p>
+            <p className="mt-1.5 flex items-center gap-1 text-xs text-muted-foreground">
+              <Users className="size-3.5" /> Min. {pkg.minGuests} guests
+            </p>
+          </div>
           <Button asChild size="sm" className="shrink-0">
-            <Link href={href}>
-              View Details
-              <ArrowRight className="transition-transform duration-300 group-hover/button:translate-x-0.5" />
-            </Link>
+            <Link href={href}>View details</Link>
           </Button>
         </div>
       </div>

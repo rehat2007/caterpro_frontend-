@@ -17,7 +17,6 @@ import {
   Phone,
   SearchX,
   ShieldCheck,
-  Star,
   Users,
   UtensilsCrossed,
   Wallet,
@@ -119,7 +118,7 @@ export function PackageDetails({ id }: { id: string }) {
             {pkg.isFeatured ? <Badge className="border-0 bg-saffron text-espresso hover:bg-saffron">Featured Package</Badge> : null}
             {pkg.ratingCount > 0 ? <StarRating value={pkg.ratingAvg} showValue count={pkg.ratingCount} size="md" /> : null}
           </div>
-          <h1 className="mt-2 font-heading text-3xl font-semibold tracking-tight text-balance sm:text-4xl">
+          <h1 className="mt-2 font-heading text-[1.9rem] leading-tight font-semibold tracking-tight text-balance sm:text-[2.2rem]">
             {pkg.name}
           </h1>
           {pkg.manager ? (
@@ -137,7 +136,7 @@ export function PackageDetails({ id }: { id: string }) {
         <div className="min-w-0 space-y-8">
           {/* Image gallery */}
           <div>
-            <div className="relative aspect-[16/10] w-full overflow-hidden rounded-[2rem] border border-border bg-muted shadow-warm-sm">
+            <div className="relative aspect-[16/10] w-full overflow-hidden rounded-xl border border-border bg-muted">
               <Image
                 src={activeImage}
                 alt={pkg.name}
@@ -146,20 +145,11 @@ export function PackageDetails({ id }: { id: string }) {
                 sizes="(max-width: 1024px) 100vw, 760px"
                 className="object-cover"
               />
-              <span className="pointer-events-none absolute inset-0 bg-gradient-to-t from-espresso/55 via-espresso/5 to-transparent" />
-              <div className="absolute bottom-4 left-4 flex flex-wrap items-center gap-2">
-                {pkg.category ? (
-                  <Badge className="border-0 bg-card/95 px-3 py-1 text-espresso shadow-sm backdrop-blur hover:bg-card">
-                    {pkg.category.name}
-                  </Badge>
-                ) : null}
-                {pkg.ratingCount > 0 ? (
-                  <span className="inline-flex items-center gap-1.5 rounded-full bg-card/95 px-3 py-1 text-xs font-semibold text-espresso shadow-sm backdrop-blur">
-                    <Star className="size-3.5 fill-saffron text-saffron" />
-                    {pkg.ratingAvg.toFixed(1)} ({pkg.ratingCount} {pkg.ratingCount === 1 ? "review" : "reviews"})
-                  </span>
-                ) : null}
-              </div>
+              {pkg.category ? (
+                <Badge className="absolute top-3 left-3 border-0 bg-card/95 text-espresso shadow-sm backdrop-blur hover:bg-card">
+                  {pkg.category.name}
+                </Badge>
+              ) : null}
             </div>
             {images.length > 1 ? (
               <div className="mt-3 flex flex-wrap gap-3">
@@ -170,11 +160,11 @@ export function PackageDetails({ id }: { id: string }) {
                     onClick={() => setSelectedImage(src)}
                     aria-label={`View image ${index + 1}`}
                     className={cn(
-                      "relative size-20 overflow-hidden rounded-xl border-2 bg-muted transition-colors",
-                      activeImage === src ? "border-saffron ring-2 ring-saffron/30 ring-offset-2 ring-offset-background" : "border-transparent hover:border-saffron/50"
+                      "relative size-16 overflow-hidden rounded-lg border-2 bg-muted transition-colors",
+                      activeImage === src ? "border-foreground" : "border-transparent opacity-80 hover:opacity-100"
                     )}
                   >
-                    <Image src={src} alt="" fill sizes="80px" className="object-cover" />
+                    <Image src={src} alt="" fill sizes="64px" className="object-cover" />
                   </button>
                 ))}
               </div>
@@ -182,62 +172,43 @@ export function PackageDetails({ id }: { id: string }) {
           </div>
 
           {/* Description */}
-          <section className="rounded-3xl border border-border bg-card p-6 shadow-sm sm:p-7">
-            <h2 className="flex items-center gap-3 font-heading text-2xl font-semibold tracking-tight">
-              <span className="flex size-10 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-accent to-secondary text-paprika ring-1 ring-saffron/20">
-                <Info className="size-5" />
-              </span>
-              About this package
-            </h2>
-            <p className="mt-4 leading-relaxed whitespace-pre-line text-muted-foreground">{pkg.description}</p>
+          <section>
+            <h2 className="font-heading text-xl font-semibold tracking-tight">About this package</h2>
+            <p className="mt-3 text-[15px] leading-relaxed whitespace-pre-line text-muted-foreground">{pkg.description}</p>
           </section>
 
           {/* Menu items */}
-          <section className="rounded-3xl border border-border bg-card p-6 shadow-sm sm:p-7">
-            <div className="flex flex-wrap items-center justify-between gap-3">
-              <h2 className="flex items-center gap-3 font-heading text-2xl font-semibold tracking-tight">
-                <span className="flex size-10 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-accent to-secondary text-paprika ring-1 ring-saffron/20">
-                  <UtensilsCrossed className="size-5" />
-                </span>
-                Included Menu Items
-              </h2>
-              <span className="rounded-full border border-border bg-background/80 px-3 py-1 text-xs font-medium text-muted-foreground">
-                {pkg.menuItems.length} items included
-              </span>
+          <section className="border-t border-border pt-7">
+            <div className="flex flex-wrap items-baseline justify-between gap-2">
+              <h2 className="font-heading text-xl font-semibold tracking-tight">Included Menu Items</h2>
+              <span className="text-[13px] text-muted-foreground">{pkg.menuItems.length} items included</span>
             </div>
-            <p className="mt-2 text-sm text-muted-foreground">
+            <p className="mt-1.5 text-sm text-muted-foreground">
               Everything below is part of the fixed price — no surprises on the day of your event.
             </p>
 
-            <div className="mt-6 space-y-8">
+            <div className="mt-6 space-y-7">
               {menuGroups.map((group) => (
                 <div key={group.category}>
-                  <div className="flex items-center gap-2">
-                    <span className="h-4 w-1 rounded-full bg-gradient-to-b from-saffron to-paprika" />
-                    <h3 className="text-xs font-semibold tracking-[0.16em] text-espresso uppercase">{group.category}</h3>
-                    <span className="rounded-full bg-accent px-2 py-0.5 text-[11px] font-medium text-espresso">{group.items.length}</span>
-                  </div>
-                  <div className="mt-3 grid gap-3 sm:grid-cols-2">
+                  <h3 className="text-[11px] font-semibold tracking-[0.16em] text-muted-foreground uppercase">
+                    {group.category} <span className="ml-1 font-normal normal-case">· {group.items.length}</span>
+                  </h3>
+                  <div className="mt-3 grid gap-x-8 gap-y-4 sm:grid-cols-2">
                     {group.items.map((item) => (
-                      <article key={item._id ?? item.name} className="flex gap-3 rounded-2xl border border-border/80 bg-background/60 p-3 transition-colors hover:border-saffron/50 hover:bg-accent/30">
-                        <div className="relative size-16 shrink-0 overflow-hidden rounded-lg bg-muted">
+                      <article key={item._id ?? item.name} className="flex gap-3">
+                        <div className="relative size-14 shrink-0 overflow-hidden rounded-lg bg-muted">
                           {item.image ? (
-                            <Image src={item.image} alt={item.name} fill sizes="64px" className="object-cover" />
+                            <Image src={item.image} alt={item.name} fill sizes="56px" className="object-cover" />
                           ) : (
-                            <div className="flex h-full w-full items-center justify-center text-saffron">
-                              <UtensilsCrossed className="size-5" />
+                            <div className="flex h-full w-full items-center justify-center text-muted-foreground">
+                              <UtensilsCrossed className="size-4" />
                             </div>
                           )}
                         </div>
-                        <div className="min-w-0">
-                          <div className="flex flex-wrap items-center gap-1.5">
-                            <h4 className="text-sm font-semibold">{item.name}</h4>
-                            <Badge variant="outline" className="px-1.5 py-0 text-[10px] font-medium text-muted-foreground">
-                              {item.foodCategory}
-                            </Badge>
-                          </div>
+                        <div className="min-w-0 pt-0.5">
+                          <h4 className="text-sm font-medium">{item.name}</h4>
                           {item.description ? (
-                            <p className="mt-1 line-clamp-2 text-xs leading-relaxed text-muted-foreground">
+                            <p className="mt-0.5 line-clamp-2 text-[13px] leading-relaxed text-muted-foreground">
                               {item.description}
                             </p>
                           ) : null}
@@ -252,11 +223,11 @@ export function PackageDetails({ id }: { id: string }) {
 
           {/* Additional info */}
           {pkg.additionalInfo ? (
-            <section className="rounded-3xl border border-saffron/30 bg-gradient-to-br from-accent/70 to-secondary/40 p-6 sm:p-7">
-              <h2 className="flex items-center gap-2 font-heading text-xl font-semibold tracking-tight">
-                <Info className="size-5 text-saffron" /> Additional Information
+            <section className="rounded-lg border-l-2 border-saffron bg-accent/50 px-4 py-3.5">
+              <h2 className="flex items-center gap-2 text-sm font-semibold">
+                <Info className="size-4 text-saffron" /> Additional information
               </h2>
-              <p className="mt-2 text-sm leading-relaxed whitespace-pre-line text-foreground/80">{pkg.additionalInfo}</p>
+              <p className="mt-1.5 text-sm leading-relaxed whitespace-pre-line text-muted-foreground">{pkg.additionalInfo}</p>
             </section>
           ) : null}
         </div>
@@ -264,17 +235,19 @@ export function PackageDetails({ id }: { id: string }) {
         {/* RIGHT COLUMN (sticky) */}
         <aside className="space-y-5 lg:sticky lg:top-24">
           {/* Booking card */}
-          <div className="relative overflow-hidden rounded-3xl border border-border bg-card p-6 pt-7 shadow-warm-sm">
-            <div className="absolute inset-x-0 top-0 h-1.5 bg-gradient-to-r from-saffron via-paprika to-sage" />
-            <p className="text-[11px] font-semibold tracking-[0.16em] text-muted-foreground uppercase">Price per person</p>
-            <p className="mt-1 font-heading text-4xl font-semibold tracking-tight text-espresso">
+          <div className="rounded-xl border border-border bg-card p-5">
+            <div className="flex items-baseline justify-between gap-3">
+              <p className="text-[13px] text-muted-foreground">From</p>
+              <p className="flex items-center gap-1 text-xs text-muted-foreground">
+                <Users className="size-3.5" /> Min. {pkg.minGuests} guests
+              </p>
+            </div>
+            <p className="mt-0.5 font-heading text-[2rem] leading-tight font-semibold tracking-tight text-espresso tabular-nums">
               {formatBDT(pkg.pricePerPerson)}
-            </p>
-            <p className="mt-1 flex items-center gap-1.5 text-sm text-muted-foreground">
-              <Users className="size-4" /> Minimum {pkg.minGuests} guests
+              <span className="font-sans text-[13px] font-normal text-muted-foreground"> / person</span>
             </p>
 
-            <dl className="mt-5 space-y-2.5 border-t border-border pt-5 text-sm">
+            <dl className="mt-4 space-y-2.5 border-t border-border pt-4 text-sm">
               <div className="flex justify-between gap-3">
                 <dt className="text-muted-foreground">Category</dt>
                 <dd className="font-medium">{pkg.category?.name ?? "—"}</dd>
@@ -293,12 +266,12 @@ export function PackageDetails({ id }: { id: string }) {
               {sessionPending ? (
                 <Skeleton className="h-11 w-full rounded-lg" />
               ) : !session ? (
-                <Button asChild className="h-11 w-full text-sm">
+                <Button asChild className="h-10 w-full">
                   <Link href={`/login?next=/packages/${pkg._id}`}>Sign in to Book</Link>
                 </Button>
               ) : !isCustomer ? (
                 <>
-                  <Button disabled className="h-11 w-full text-sm">
+                  <Button disabled className="h-10 w-full">
                     Book This Package
                   </Button>
                   <p className="mt-2 text-center text-xs text-muted-foreground">
@@ -306,38 +279,38 @@ export function PackageDetails({ id }: { id: string }) {
                   </p>
                 </>
               ) : (
-                <Button className="h-11 w-full text-sm" onClick={() => setBookingOpen(true)}>
+                <Button className="h-10 w-full" onClick={() => setBookingOpen(true)}>
                   <CalendarCheck2 /> Book This Package
                 </Button>
               )}
             </div>
 
-            <p className="mt-4 flex items-start gap-2 rounded-2xl border border-saffron/30 bg-accent/60 p-3 text-xs leading-relaxed text-espresso">
-              <Wallet className="mt-0.5 size-4 shrink-0 text-saffron" />
+            <p className="mt-4 flex items-start gap-2 rounded-lg bg-accent/70 px-3 py-2.5 text-xs leading-relaxed text-espresso">
+              <Wallet className="mt-0.5 size-3.5 shrink-0 text-saffron" />
               No advance payment. You pay the full amount online only after the catering service has been
               completed.
             </p>
 
-            <ul className="mt-4 space-y-2 text-xs text-muted-foreground">
+            <ul className="mt-4 space-y-2 border-t border-border pt-4 text-xs text-muted-foreground">
               <li className="flex items-center gap-2">
-                <ShieldCheck className="size-4 shrink-0 text-sage" /> Secure Stripe checkout (test mode)
+                <ShieldCheck className="size-3.5 shrink-0" /> Secure Stripe checkout (test mode)
               </li>
               <li className="flex items-center gap-2">
-                <FileText className="size-4 shrink-0 text-sage" /> PDF quotation available once confirmed
+                <FileText className="size-3.5 shrink-0" /> PDF quotation available once confirmed
               </li>
               <li className="flex items-center gap-2">
-                <Clock className="size-4 shrink-0 text-sage" /> Free cancellation while the request is pending
+                <Clock className="size-3.5 shrink-0" /> Free cancellation while the request is pending
               </li>
             </ul>
           </div>
 
           {/* Manager / business card */}
           {pkg.manager ? (
-            <div className="rounded-3xl border border-border bg-card p-6 shadow-sm">
+            <div className="rounded-xl border border-border bg-card p-5">
               <div className="flex items-center gap-3">
-                <div className="relative flex size-12 shrink-0 items-center justify-center overflow-hidden rounded-2xl bg-espresso font-heading text-sm text-cream ring-2 ring-saffron/30 ring-offset-2 ring-offset-card">
+                <div className="relative flex size-11 shrink-0 items-center justify-center overflow-hidden rounded-lg bg-espresso font-heading text-sm text-cream">
                   {pkg.manager.businessImage ? (
-                    <Image src={pkg.manager.businessImage} alt={pkg.manager.businessName} fill sizes="48px" className="object-cover" />
+                    <Image src={pkg.manager.businessImage} alt={pkg.manager.businessName} fill sizes="44px" className="object-cover" />
                   ) : (
                     getInitials(pkg.manager.businessName)
                   )}
@@ -352,19 +325,19 @@ export function PackageDetails({ id }: { id: string }) {
               {pkg.manager.description ? (
                 <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{pkg.manager.description}</p>
               ) : null}
-              <ul className="mt-4 space-y-2 border-t border-border pt-4 text-sm">
+              <ul className="mt-4 space-y-2 border-t border-border pt-4 text-[13px]">
                 {pkg.manager.contactNumber ? (
                   <li className="flex items-center gap-2 text-muted-foreground">
-                    <Phone className="size-3.5 text-saffron" /> {pkg.manager.contactNumber}
+                    <Phone className="size-3.5 shrink-0" /> {pkg.manager.contactNumber}
                   </li>
                 ) : null}
                 {pkg.manager.address ? (
                   <li className="flex items-start gap-2 text-muted-foreground">
-                    <MapPin className="mt-0.5 size-3.5 shrink-0 text-saffron" /> {pkg.manager.address}
+                    <MapPin className="mt-0.5 size-3.5 shrink-0" /> {pkg.manager.address}
                   </li>
                 ) : null}
                 <li className="flex items-center gap-2 text-muted-foreground">
-                  <Mail className="size-3.5 text-saffron" /> Bookings managed through CaterPro
+                  <Mail className="size-3.5 shrink-0" /> Bookings managed through CaterPro
                 </li>
               </ul>
             </div>
@@ -392,13 +365,13 @@ function PackageDetailsSkeleton() {
       <Skeleton className="mt-3 h-10 w-2/3" />
       <div className="mt-8 grid gap-8 lg:grid-cols-[1fr_380px]">
         <div className="space-y-6">
-          <Skeleton className="aspect-[16/10] w-full rounded-3xl" />
-          <Skeleton className="h-40 w-full rounded-2xl" />
-          <Skeleton className="h-64 w-full rounded-2xl" />
+          <Skeleton className="aspect-[16/10] w-full rounded-xl" />
+          <Skeleton className="h-32 w-full rounded-xl" />
+          <Skeleton className="h-64 w-full rounded-xl" />
         </div>
         <div className="space-y-5">
-          <Skeleton className="h-80 w-full rounded-2xl" />
-          <Skeleton className="h-56 w-full rounded-2xl" />
+          <Skeleton className="h-72 w-full rounded-xl" />
+          <Skeleton className="h-52 w-full rounded-xl" />
         </div>
       </div>
       <div className="mt-6 flex justify-center">

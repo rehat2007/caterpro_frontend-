@@ -167,8 +167,8 @@ export function PackagesBrowser({
           <button
             type="button"
             onClick={() => updateParams({ category: undefined })}
-            className={`flex w-full items-center justify-between rounded-lg px-3 py-2 text-left text-sm transition-colors ${
-              !category ? "bg-espresso font-medium text-cream shadow-sm" : "text-muted-foreground hover:bg-muted"
+            className={`flex w-full items-center justify-between rounded-md px-2.5 py-1.5 text-left text-[13px] transition-colors ${
+              !category ? "bg-espresso font-medium text-cream" : "text-muted-foreground hover:bg-muted hover:text-foreground"
             }`}
           >
             All categories
@@ -178,10 +178,10 @@ export function PackagesBrowser({
               key={cat._id}
               type="button"
               onClick={() => updateParams({ category: cat.slug })}
-              className={`flex w-full items-center justify-between rounded-lg px-3 py-2 text-left text-sm transition-colors ${
+              className={`flex w-full items-center justify-between rounded-md px-2.5 py-1.5 text-left text-[13px] transition-colors ${
                 category === cat.slug
-                  ? "bg-espresso font-medium text-cream shadow-sm"
-                  : "text-muted-foreground hover:bg-muted"
+                  ? "bg-espresso font-medium text-cream"
+                  : "text-muted-foreground hover:bg-muted hover:text-foreground"
               }`}
             >
               <span className="truncate">{cat.name}</span>
@@ -204,10 +204,10 @@ export function PackagesBrowser({
                 key={range.label}
                 type="button"
                 onClick={() => selectPriceRange(range.minPrice, range.maxPrice)}
-                className={`rounded-full border px-3 py-1.5 text-xs font-medium transition-colors ${
+                className={`rounded-md border px-2.5 py-1.5 text-xs font-medium transition-colors ${
                   active
                     ? "border-espresso bg-espresso text-cream"
-                    : "border-border bg-card text-muted-foreground hover:border-saffron hover:text-foreground"
+                    : "border-border bg-card text-muted-foreground hover:border-foreground/30 hover:text-foreground"
                 }`}
               >
                 {range.label}
@@ -261,37 +261,19 @@ export function PackagesBrowser({
 
   return (
     <section className="mx-auto w-full max-w-7xl px-4 py-10 sm:px-6 lg:px-8 lg:py-14">
-      {/* Page hero band */}
-      <div className="relative overflow-hidden rounded-[2rem] border border-border bg-card px-6 py-8 shadow-sm sm:px-9 sm:py-10">
-        <div className="pointer-events-none absolute -top-20 -right-16 size-64 rounded-full bg-saffron/15 blur-3xl" />
-        <div className="pointer-events-none absolute -bottom-24 -left-10 size-56 rounded-full bg-paprika/10 blur-3xl" />
-        <div className="pattern-dots pointer-events-none absolute top-6 right-8 hidden size-24 text-saffron/50 md:block" />
-
-        <div className="relative max-w-2xl">
-          <p className="inline-flex items-center gap-2 text-xs font-semibold tracking-[0.2em] text-paprika uppercase">
-            <span className="h-px w-6 bg-paprika/60" aria-hidden="true" /> Catering catalog
-          </p>
-          <h1 className="mt-3 font-heading text-3xl font-semibold tracking-tight text-balance sm:text-4xl">
-            {heading}
-          </h1>
-          <p className="mt-3 text-sm leading-relaxed text-muted-foreground sm:text-base">{subheading}</p>
-          <div className="mt-5 flex flex-wrap gap-2 text-xs font-medium">
-            {["Fixed price per person", "Verified catering partners", "Pay after your event"].map((chip) => (
-              <span
-                key={chip}
-                className="inline-flex items-center gap-1.5 rounded-full border border-border bg-background/80 px-3 py-1.5 text-muted-foreground"
-              >
-                <span className="size-1.5 rounded-full bg-saffron" /> {chip}
-              </span>
-            ))}
-          </div>
-        </div>
+      {/* Page header */}
+      <div className="max-w-2xl border-b border-border pb-6">
+        <p className="text-[11px] font-semibold tracking-[0.16em] text-paprika uppercase">Catering catalog</p>
+        <h1 className="mt-2 font-heading text-[1.9rem] leading-tight font-semibold tracking-tight text-balance sm:text-[2.2rem]">
+          {heading}
+        </h1>
+        <p className="mt-2.5 text-[15px] leading-relaxed text-muted-foreground">{subheading}</p>
       </div>
 
-      <div className="mt-8 flex flex-col gap-8 lg:flex-row">
+      <div className="mt-7 flex flex-col gap-8 lg:flex-row">
         {/* Desktop filter sidebar */}
-        <aside className="hidden w-64 shrink-0 lg:block">
-          <div className="sticky top-24 rounded-3xl border border-border bg-card p-5 shadow-sm">
+        <aside className="hidden w-60 shrink-0 lg:block">
+          <div className="sticky top-24 rounded-xl border border-border bg-card p-4">
             {filterPanel}
           </div>
         </aside>
@@ -307,7 +289,7 @@ export function PackagesBrowser({
                 placeholder="Search packages by name..."
                 value={searchInput}
                 onChange={(event) => setSearchInput(event.target.value)}
-                className="h-10 bg-card pl-9"
+                className="h-9 bg-card pl-9"
                 aria-label="Search packages by name"
               />
             </div>
@@ -316,7 +298,7 @@ export function PackagesBrowser({
               <Button
                 type="button"
                 variant="outline"
-                className="h-10 lg:hidden"
+                className="h-9 lg:hidden"
                 onClick={() => setMobileFiltersOpen(true)}
               >
                 <SlidersHorizontal /> Filters
@@ -327,7 +309,7 @@ export function PackagesBrowser({
                 value={sort}
                 onValueChange={(value) => updateParams({ sort: value === "newest" ? undefined : value })}
               >
-                <SelectTrigger className="h-10 w-[190px] bg-card" aria-label="Sort packages">
+                <SelectTrigger className="h-9 w-[190px] bg-card" aria-label="Sort packages">
                   <SelectValue placeholder="Sort by" />
                 </SelectTrigger>
                 <SelectContent>
@@ -360,22 +342,22 @@ export function PackagesBrowser({
           {hasActiveFilters ? (
             <div className="mt-3 flex flex-wrap items-center gap-2">
               {urlSearch ? (
-                <Button type="button" variant="secondary" size="sm" className="h-7 rounded-full px-3 text-xs" onClick={() => { setSearchInput(""); updateParams({ search: undefined }); }}>
+                <Button type="button" variant="secondary" size="sm" className="h-7 rounded-md px-2.5 text-xs" onClick={() => { setSearchInput(""); updateParams({ search: undefined }); }}>
                   “{urlSearch}” <X className="size-3" />
                 </Button>
               ) : null}
               {category ? (
-                <Button type="button" variant="secondary" size="sm" className="h-7 rounded-full px-3 text-xs" onClick={() => updateParams({ category: undefined })}>
+                <Button type="button" variant="secondary" size="sm" className="h-7 rounded-md px-2.5 text-xs" onClick={() => updateParams({ category: undefined })}>
                   {activeCategory?.name ?? category} <X className="size-3" />
                 </Button>
               ) : null}
               {minPrice || maxPrice ? (
-                <Button type="button" variant="secondary" size="sm" className="h-7 rounded-full px-3 text-xs" onClick={() => updateParams({ minPrice: undefined, maxPrice: undefined })}>
+                <Button type="button" variant="secondary" size="sm" className="h-7 rounded-md px-2.5 text-xs" onClick={() => updateParams({ minPrice: undefined, maxPrice: undefined })}>
                   ৳{minPrice || "0"} – {maxPrice ? `৳${maxPrice}` : "Any"} <X className="size-3" />
                 </Button>
               ) : null}
               {sort !== "newest" ? (
-                <Button type="button" variant="secondary" size="sm" className="h-7 rounded-full px-3 text-xs" onClick={() => updateParams({ sort: undefined })}>
+                <Button type="button" variant="secondary" size="sm" className="h-7 rounded-md px-2.5 text-xs" onClick={() => updateParams({ sort: undefined })}>
                   {PACKAGE_SORT_OPTIONS.find((o) => o.value === sort)?.label ?? sort} <X className="size-3" />
                 </Button>
               ) : null}
@@ -431,11 +413,11 @@ export function PackagesBrowser({
 
       {/* Mobile filter sheet */}
       <Sheet open={mobileFiltersOpen} onOpenChange={setMobileFiltersOpen}>
-        <SheetContent side="left" className="w-[320px] overflow-y-auto bg-background">
+        <SheetContent side="left" className="w-[320px] overflow-y-auto bg-background p-0">
           <SheetHeader>
             <SheetTitle className="font-heading text-lg">Filter Packages</SheetTitle>
           </SheetHeader>
-          <div className="px-4 pb-8">{filterPanel}</div>
+          <div className="px-5 pt-2 pb-8">{filterPanel}</div>
         </SheetContent>
       </Sheet>
     </section>

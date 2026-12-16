@@ -47,7 +47,7 @@ export function Navbar() {
   }
 
   return (
-    <header className="sticky top-0 z-40 border-b border-border/70 bg-background/85 backdrop-blur-md">
+    <header className="sticky top-0 z-40 border-b border-border bg-background/95 backdrop-blur-sm">
       <div className="mx-auto flex h-16 w-full max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
         <BrandLogo />
 
@@ -58,9 +58,9 @@ export function Navbar() {
               key={link.href}
               href={link.href}
               className={cn(
-                "rounded-lg px-3.5 py-2 text-sm font-medium transition-colors",
+                "rounded-md px-3 py-1.5 text-sm font-medium transition-colors",
                 isActive(link.href)
-                  ? "bg-accent text-espresso"
+                  ? "bg-secondary text-foreground"
                   : "text-muted-foreground hover:bg-muted hover:text-foreground"
               )}
             >
@@ -78,12 +78,12 @@ export function Navbar() {
               <DropdownMenuTrigger asChild>
                 <button
                   type="button"
-                  className="flex items-center gap-2 rounded-full border border-border bg-card py-1 pr-3 pl-1 transition-colors hover:bg-muted"
+                  className="flex items-center gap-2 rounded-lg border border-border bg-card py-1 pr-3 pl-1 transition-colors hover:bg-muted"
                   aria-label="Open account menu"
                 >
-                  <Avatar className="size-8">
+                  <Avatar className="size-7">
                     {user.image ? <AvatarImage src={user.image} alt={user.name} /> : null}
-                    <AvatarFallback className="bg-espresso text-xs text-cream">
+                    <AvatarFallback className="bg-espresso text-[11px] text-cream">
                       {getInitials(user.name)}
                     </AvatarFallback>
                   </Avatar>
@@ -141,15 +141,15 @@ export function Navbar() {
               </SheetTitle>
             </SheetHeader>
 
-            <nav className="flex flex-col gap-1 px-4" aria-label="Mobile navigation">
+            <nav className="flex flex-col gap-0.5 px-4" aria-label="Mobile navigation">
               {PUBLIC_NAV_LINKS.map((link) => (
                 <SheetClose key={link.href} asChild>
                   <Link
                     href={link.href}
                     className={cn(
-                      "rounded-lg px-3 py-2.5 text-sm font-medium transition-colors",
+                      "rounded-md px-3 py-2.5 text-sm font-medium transition-colors",
                       isActive(link.href)
-                        ? "bg-accent text-espresso"
+                        ? "bg-secondary text-foreground"
                         : "text-muted-foreground hover:bg-muted hover:text-foreground"
                     )}
                   >

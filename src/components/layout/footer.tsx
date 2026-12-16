@@ -75,18 +75,18 @@ export function Footer() {
   }
 
   return (
-    <footer className="mt-auto bg-espresso text-cream/75">
+    <footer className="mt-auto bg-espresso text-cream/70">
       <div className="mx-auto w-full max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
         {/* Top: brand + link columns */}
         <div className="grid gap-10 md:grid-cols-2 lg:grid-cols-12">
           <div className="lg:col-span-4">
             <BrandLogo variant="light" />
-            <p className="mt-4 max-w-sm text-sm leading-relaxed text-cream/65">
-              CaterPro brings catering businesses and event hosts together in one
-              place — explore fixed-price packages, request bookings, track your
-              event, and pay securely only after the service is delivered.
+            <p className="mt-4 max-w-sm text-sm leading-relaxed text-cream/60">
+              CaterPro brings catering businesses and event hosts together in one place — explore
+              fixed-price packages, request bookings, track your event, and pay securely only after
+              the service is delivered.
             </p>
-            <div className="mt-5 flex items-center gap-2.5">
+            <div className="mt-5 flex items-center gap-2">
               {SOCIAL_LINKS.map(({ label, href, icon: Icon }) => (
                 <a
                   key={label}
@@ -94,28 +94,28 @@ export function Footer() {
                   target="_blank"
                   rel="noreferrer"
                   aria-label={label}
-                  className="flex size-9 items-center justify-center rounded-full border border-cream/15 text-cream/80 transition-colors hover:border-saffron hover:bg-saffron hover:text-espresso"
+                  className="flex size-8 items-center justify-center rounded-md border border-cream/15 text-cream/70 transition-colors hover:border-cream/40 hover:bg-cream/10 hover:text-cream"
                 >
-                  {Icon ? <Icon className="size-4" /> : <XIcon className="size-3.5" />}
+                  {Icon ? <Icon className="size-3.5" /> : <XIcon className="size-3" />}
                 </a>
               ))}
             </div>
           </div>
 
           <div className="lg:col-span-2">
-            <h3 className="text-sm font-semibold tracking-wide text-cream uppercase">
+            <h3 className="text-[11px] font-semibold tracking-[0.16em] text-cream/45 uppercase">
               Quick Links
             </h3>
             <ul className="mt-4 space-y-2.5 text-sm">
               {PUBLIC_NAV_LINKS.map((link) => (
                 <li key={link.href}>
-                  <Link href={link.href} className="transition-colors hover:text-saffron">
+                  <Link href={link.href} className="transition-colors hover:text-cream">
                     {link.label}
                   </Link>
                 </li>
               ))}
               <li>
-                <Link href="/partner" className="transition-colors hover:text-saffron">
+                <Link href="/partner" className="transition-colors hover:text-cream">
                   Become a Partner
                 </Link>
               </li>
@@ -123,7 +123,7 @@ export function Footer() {
           </div>
 
           <div className="lg:col-span-3">
-            <h3 className="text-sm font-semibold tracking-wide text-cream uppercase">
+            <h3 className="text-[11px] font-semibold tracking-[0.16em] text-cream/45 uppercase">
               Catering Services
             </h3>
             <ul className="mt-4 space-y-2.5 text-sm">
@@ -131,7 +131,7 @@ export function Footer() {
                 <li key={service.slug}>
                   <Link
                     href={`/packages?category=${service.slug}`}
-                    className="transition-colors hover:text-saffron"
+                    className="transition-colors hover:text-cream"
                   >
                     {service.label}
                   </Link>
@@ -141,20 +141,20 @@ export function Footer() {
           </div>
 
           <div className="lg:col-span-3">
-            <h3 className="text-sm font-semibold tracking-wide text-cream uppercase">
+            <h3 className="text-[11px] font-semibold tracking-[0.16em] text-cream/45 uppercase">
               Get in Touch
             </h3>
             <ul className="mt-4 space-y-3 text-sm">
               <li className="flex items-start gap-2.5">
-                <Mail className="mt-0.5 size-4 shrink-0 text-saffron" />
+                <Mail className="mt-0.5 size-4 shrink-0 text-cream/40" />
                 <span>hello@caterpro.com</span>
               </li>
               <li className="flex items-start gap-2.5">
-                <Phone className="mt-0.5 size-4 shrink-0 text-saffron" />
+                <Phone className="mt-0.5 size-4 shrink-0 text-cream/40" />
                 <span>+880 1700-000000</span>
               </li>
               <li className="flex items-start gap-2.5">
-                <MapPin className="mt-0.5 size-4 shrink-0 text-saffron" />
+                <MapPin className="mt-0.5 size-4 shrink-0 text-cream/40" />
                 <span>House 12, Road 5, Dhanmondi, Dhaka 1205, Bangladesh</span>
               </li>
             </ul>
@@ -162,16 +162,16 @@ export function Footer() {
         </div>
 
         {/* Newsletter (UI requirement only) */}
-        <div className="mt-12 flex flex-col gap-4 rounded-2xl border border-cream/10 bg-cream/[0.04] p-6 md:flex-row md:items-center md:justify-between">
+        <div className="mt-12 flex flex-col gap-4 border-t border-cream/10 pt-8 md:flex-row md:items-center md:justify-between">
           <div>
-            <h3 className="font-heading text-xl font-semibold text-cream">
+            <h3 className="font-heading text-lg font-semibold text-cream">
               Fresh catering ideas in your inbox
             </h3>
-            <p className="mt-1 text-sm text-cream/60">
+            <p className="mt-1 text-sm text-cream/55">
               Seasonal menus, event tips and partner offers — no spam, ever.
             </p>
           </div>
-          <form onSubmit={handleNewsletter} className="flex w-full gap-2 md:w-auto md:min-w-[360px]">
+          <form onSubmit={handleNewsletter} className="flex w-full gap-2 md:w-auto md:min-w-[340px]">
             <label htmlFor="newsletter-email" className="sr-only">
               Email address
             </label>
@@ -182,7 +182,7 @@ export function Footer() {
               placeholder="you@example.com"
               value={email}
               onChange={(event) => setEmail(event.target.value)}
-              className="h-10 border-cream/15 bg-cream/10 text-cream placeholder:text-cream/40 focus-visible:border-saffron focus-visible:ring-saffron/30"
+              className="h-10 border-cream/15 bg-cream/5 text-cream shadow-none placeholder:text-cream/35 focus-visible:border-cream/40 focus-visible:ring-cream/10"
             />
             <Button type="submit" className="h-10 shrink-0 bg-saffron px-4 text-espresso hover:bg-saffron/90">
               Subscribe <ArrowRight />
@@ -191,7 +191,7 @@ export function Footer() {
         </div>
 
         {/* Bottom bar */}
-        <div className="mt-10 flex flex-col items-center justify-between gap-3 border-t border-cream/10 pt-6 text-xs text-cream/50 sm:flex-row">
+        <div className="mt-10 flex flex-col items-center justify-between gap-2 border-t border-cream/10 pt-6 text-xs text-cream/45 sm:flex-row">
           <p>© {new Date().getFullYear()} CaterPro. All rights reserved.</p>
           <p>Catering Service Management Platform · Pay after service completion</p>
         </div>
