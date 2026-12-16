@@ -162,13 +162,13 @@ export function PackagesBrowser({
     <div className="space-y-7">
       {/* Category */}
       <div>
-        <h3 className="text-sm font-semibold">Catering Category</h3>
+        <h3 className="text-[11px] font-semibold tracking-[0.16em] text-muted-foreground uppercase">Catering Category</h3>
         <div className="mt-3 space-y-1.5">
           <button
             type="button"
             onClick={() => updateParams({ category: undefined })}
             className={`flex w-full items-center justify-between rounded-lg px-3 py-2 text-left text-sm transition-colors ${
-              !category ? "bg-espresso font-medium text-cream" : "text-muted-foreground hover:bg-muted"
+              !category ? "bg-espresso font-medium text-cream shadow-sm" : "text-muted-foreground hover:bg-muted"
             }`}
           >
             All categories
@@ -180,7 +180,7 @@ export function PackagesBrowser({
               onClick={() => updateParams({ category: cat.slug })}
               className={`flex w-full items-center justify-between rounded-lg px-3 py-2 text-left text-sm transition-colors ${
                 category === cat.slug
-                  ? "bg-espresso font-medium text-cream"
+                  ? "bg-espresso font-medium text-cream shadow-sm"
                   : "text-muted-foreground hover:bg-muted"
               }`}
             >
@@ -193,7 +193,7 @@ export function PackagesBrowser({
 
       {/* Price per person */}
       <div>
-        <h3 className="text-sm font-semibold">Price per person (৳)</h3>
+        <h3 className="text-[11px] font-semibold tracking-[0.16em] text-muted-foreground uppercase">Price per person (৳)</h3>
         <div className="mt-3 flex flex-wrap gap-2">
           {PRICE_RANGES.map((range) => {
             const active =
@@ -261,16 +261,37 @@ export function PackagesBrowser({
 
   return (
     <section className="mx-auto w-full max-w-7xl px-4 py-10 sm:px-6 lg:px-8 lg:py-14">
-      {/* Page heading */}
-      <div className="max-w-2xl">
-        <h1 className="font-heading text-3xl font-semibold tracking-tight sm:text-4xl">{heading}</h1>
-        <p className="mt-3 text-sm leading-relaxed text-muted-foreground sm:text-base">{subheading}</p>
+      {/* Page hero band */}
+      <div className="relative overflow-hidden rounded-[2rem] border border-border bg-card px-6 py-8 shadow-sm sm:px-9 sm:py-10">
+        <div className="pointer-events-none absolute -top-20 -right-16 size-64 rounded-full bg-saffron/15 blur-3xl" />
+        <div className="pointer-events-none absolute -bottom-24 -left-10 size-56 rounded-full bg-paprika/10 blur-3xl" />
+        <div className="pattern-dots pointer-events-none absolute top-6 right-8 hidden size-24 text-saffron/50 md:block" />
+
+        <div className="relative max-w-2xl">
+          <p className="inline-flex items-center gap-2 text-xs font-semibold tracking-[0.2em] text-paprika uppercase">
+            <span className="h-px w-6 bg-paprika/60" aria-hidden="true" /> Catering catalog
+          </p>
+          <h1 className="mt-3 font-heading text-3xl font-semibold tracking-tight text-balance sm:text-4xl">
+            {heading}
+          </h1>
+          <p className="mt-3 text-sm leading-relaxed text-muted-foreground sm:text-base">{subheading}</p>
+          <div className="mt-5 flex flex-wrap gap-2 text-xs font-medium">
+            {["Fixed price per person", "Verified catering partners", "Pay after your event"].map((chip) => (
+              <span
+                key={chip}
+                className="inline-flex items-center gap-1.5 rounded-full border border-border bg-background/80 px-3 py-1.5 text-muted-foreground"
+              >
+                <span className="size-1.5 rounded-full bg-saffron" /> {chip}
+              </span>
+            ))}
+          </div>
+        </div>
       </div>
 
       <div className="mt-8 flex flex-col gap-8 lg:flex-row">
         {/* Desktop filter sidebar */}
         <aside className="hidden w-64 shrink-0 lg:block">
-          <div className="sticky top-24 rounded-2xl border border-border bg-card p-5 shadow-sm">
+          <div className="sticky top-24 rounded-3xl border border-border bg-card p-5 shadow-sm">
             {filterPanel}
           </div>
         </aside>
