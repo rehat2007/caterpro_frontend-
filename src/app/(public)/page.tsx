@@ -1,4 +1,5 @@
 import { CategoriesSection } from "@/components/home/categories-section";
+import { FaqSection } from "@/components/home/faq-section";
 import { FeaturedPackages } from "@/components/home/featured-packages";
 import { Hero } from "@/components/home/hero";
 import { HowItWorks } from "@/components/home/how-it-works";
@@ -16,6 +17,7 @@ export default function HomePage() {
       <CategoriesSection />
       <WhyChoose />
       <TestimonialsSection />
+      <FaqSection />
       <PartnerCta />
     </>
   );

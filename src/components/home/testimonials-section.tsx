@@ -32,7 +32,7 @@ export function TestimonialsSection() {
           />
         </Reveal>
 
-        <div className="mt-12 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+        <div className="mt-14 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
           {isPending
             ? Array.from({ length: 3 }).map((_, index) => (
                 <div key={index} className="space-y-4 rounded-2xl border border-border bg-card p-6">
@@ -50,8 +50,8 @@ export function TestimonialsSection() {
               ))
             : data!.map((testimonial, index) => (
                 <Reveal key={testimonial._id} delay={index * 0.06} className="h-full">
-                  <figure className="flex h-full flex-col rounded-2xl border border-border bg-card p-6 shadow-sm">
-                    <Quote className="size-7 text-saffron/60" />
+                  <figure className="relative flex h-full flex-col rounded-3xl border border-border bg-card p-6 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-saffron/40 hover:shadow-warm-sm">
+                    <span className="flex size-11 items-center justify-center rounded-2xl bg-gradient-to-br from-accent to-secondary text-paprika ring-1 ring-saffron/20"><Quote className="size-5" /></span>
                     <StarRating value={testimonial.rating} className="mt-3" />
                     <blockquote className="mt-3 flex-1 text-sm leading-relaxed text-foreground/90">
                       “{testimonial.comment}”

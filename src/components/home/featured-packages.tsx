@@ -24,11 +24,19 @@ export function FeaturedPackages() {
     <section className="py-16 sm:py-20">
       <div className="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
         <Reveal>
-          <SectionHeading
-            eyebrow="Handpicked for you"
-            title="Featured Catering Packages"
-            description="Fixed-price menus from verified catering partners — what you see is what you pay per person."
-          />
+          <div className="flex flex-wrap items-end justify-between gap-5">
+            <SectionHeading
+              align="left"
+              eyebrow="Handpicked for you"
+              title="Featured Catering Packages"
+              description="Fixed-price menus from verified catering partners — what you see is what you pay per person."
+            />
+            <Button asChild variant="outline" className="hidden shrink-0 sm:inline-flex">
+              <Link href="/packages">
+                View All Packages <ArrowRight />
+              </Link>
+            </Button>
+          </div>
         </Reveal>
 
         <div className="mt-12">
@@ -60,8 +68,8 @@ export function FeaturedPackages() {
                   </Reveal>
                 ))}
               </div>
-              <div className="mt-10 text-center">
-                <Button asChild size="lg" variant="outline" className="h-11 px-6">
+              <div className="mt-10 text-center sm:hidden">
+                <Button asChild variant="outline" className="h-11 px-6">
                   <Link href="/packages">
                     View All Packages <ArrowRight />
                   </Link>
