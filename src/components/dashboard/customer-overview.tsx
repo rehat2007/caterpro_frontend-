@@ -14,7 +14,6 @@ import {
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Skeleton } from "@/components/ui/skeleton";
-import { PageHeader } from "@/components/dashboard/page-header";
 import { StatCard } from "@/components/shared/stat-card";
 import { StatusDonut } from "@/components/dashboard/status-donut";
 import { EmptyState } from "@/components/shared/empty-state";
@@ -56,17 +55,30 @@ export function CustomerOverview() {
 
   return (
     <div>
-      <PageHeader
-        title={`Welcome back, ${firstName}!`}
-        description="Track your catering bookings, events and payments in one place."
-        action={
-          <Button asChild>
+      {/* Welcome banner */}
+      <div className="relative mb-6 overflow-hidden rounded-[2rem] bg-espresso p-6 text-cream shadow-warm-sm sm:p-8">
+        <div className="pointer-events-none absolute -top-24 -right-10 size-72 rounded-full bg-saffron/25 blur-3xl" />
+        <div className="pointer-events-none absolute -bottom-24 left-1/3 size-64 rounded-full bg-paprika/20 blur-3xl" />
+        <div className="pattern-dots pointer-events-none absolute top-6 right-8 hidden size-24 text-cream/15 md:block" />
+        <div className="relative flex flex-wrap items-end justify-between gap-5">
+          <div>
+            <p className="inline-flex items-center gap-2 text-[11px] font-semibold tracking-[0.2em] text-saffron uppercase">
+              <span className="h-px w-5 bg-saffron/70" aria-hidden="true" /> Customer Dashboard
+            </p>
+            <h1 className="mt-2.5 font-heading text-3xl font-semibold tracking-tight text-balance sm:text-4xl">
+              Welcome back, {firstName}!
+            </h1>
+            <p className="mt-2 max-w-xl text-sm leading-relaxed text-cream/70">
+              Track your catering bookings, events and payments in one place.
+            </p>
+          </div>
+          <Button asChild className="h-11 bg-saffron px-5 text-espresso shadow-none hover:bg-saffron/90">
             <Link href="/dashboard/customer/packages">
               <Plus /> Book Catering
             </Link>
           </Button>
-        }
-      />
+        </div>
+      </div>
 
       {isError ? (
         <ErrorState

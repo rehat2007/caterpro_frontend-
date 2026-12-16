@@ -19,7 +19,7 @@ interface StatusDonutProps {
   emptyLabel?: string;
 }
 
-/** Booking-status distribution donut with a colour legend (Recharts). */
+/** Booking-status distribution donut with a centre total and colour legend (Recharts). */
 export function StatusDonut({ data, emptyLabel = "No booking data yet." }: StatusDonutProps) {
   const visible = data.filter((item) => item.count > 0);
 
@@ -27,18 +27,21 @@ export function StatusDonut({ data, emptyLabel = "No booking data yet." }: Statu
     return <p className="py-12 text-center text-sm text-muted-foreground">{emptyLabel}</p>;
   }
 
+  const total = visible.reduce((sum, item) => sum + item.count, 0);
+
   return (
     <div className="flex flex-col items-center gap-5 sm:flex-row">
-      <div className="h-44 w-44 shrink-0">
+      <div className="relative h-44 w-44 shrink-0">
         <ResponsiveContainer width="100%" height="100%">
           <PieChart>
             <Pie
               data={visible}
               dataKey="count"
               nameKey="status"
-              innerRadius={46}
-              outerRadius={72}
-              paddingAngle={2}
+              innerRadius={50}
+              outerRadius={74}
+              paddingAngle={3}
+              cornerRadius={6}
               stroke="none"
             >
               {visible.map((item) => (
@@ -47,6 +50,13 @@ export function StatusDonut({ data, emptyLabel = "No booking data yet." }: Statu
             </Pie>
           </PieChart>
         </ResponsiveContainer>
+        {/* Centre label */}
+        <div className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center">
+          <span className="font-heading text-2xl leading-none font-semibold tracking-tight">{total}</span>
+          <span className="mt-1 text-[10px] font-semibold tracking-[0.16em] text-muted-foreground uppercase">
+            Total
+          </span>
+        </div>
       </div>
 
       <ul className="grid w-full flex-1 gap-2 text-sm">

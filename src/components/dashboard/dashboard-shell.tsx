@@ -63,7 +63,10 @@ export function DashboardShell({ role, user, children }: DashboardShellProps) {
         </Badge>
       </div>
 
-      <nav className="mt-4 flex-1 space-y-1 overflow-y-auto px-3" aria-label="Dashboard navigation">
+      <nav className="mt-5 flex-1 space-y-1 overflow-y-auto px-3" aria-label="Dashboard navigation">
+        <p className="px-3 pb-2 text-[10px] font-semibold tracking-[0.2em] text-muted-foreground uppercase">
+          Workspace
+        </p>
         {navItems.map((item) => {
           const Icon = item.icon;
           const active = isActive(item.href);
@@ -74,14 +77,20 @@ export function DashboardShell({ role, user, children }: DashboardShellProps) {
               onClick={() => setMobileOpen(false)}
               aria-current={active ? "page" : undefined}
               className={cn(
-                "flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium transition-colors",
+                "group flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium transition-all",
                 active
-                  ? "bg-espresso text-cream shadow-sm"
+                  ? "bg-espresso text-cream shadow-md"
                   : "text-muted-foreground hover:bg-sidebar-accent hover:text-foreground"
               )}
             >
-              <Icon className={cn("size-4.5 shrink-0", active ? "text-saffron" : "")} />
-              {item.label}
+              <Icon
+                className={cn(
+                  "size-4.5 shrink-0 transition-colors",
+                  active ? "text-saffron" : "group-hover:text-paprika"
+                )}
+              />
+              <span className="flex-1">{item.label}</span>
+              {active ? <span className="size-1.5 rounded-full bg-saffron" aria-hidden="true" /> : null}
             </Link>
           );
         })}
@@ -108,13 +117,13 @@ export function DashboardShell({ role, user, children }: DashboardShellProps) {
   return (
     <div className="min-h-screen bg-background">
       {/* Fixed desktop sidebar */}
-      <aside className="fixed inset-y-0 left-0 z-40 hidden w-64 border-r border-sidebar-border bg-sidebar lg:block">
+      <aside className="fixed inset-y-0 left-0 z-40 hidden w-64 border-r border-sidebar-border bg-gradient-to-b from-sidebar via-sidebar to-secondary/60 lg:block">
         {sidebar}
       </aside>
 
       <div className="flex min-h-screen min-w-0 flex-col lg:pl-64">
         {/* Sticky top header */}
-        <header className="sticky top-0 z-30 flex h-16 items-center justify-between gap-3 border-b border-border bg-background/85 px-4 backdrop-blur-md sm:px-6 lg:px-8">
+        <header className="sticky top-0 z-30 flex h-16 items-center justify-between gap-3 border-b border-border bg-background/80 px-4 shadow-xs backdrop-blur-md sm:px-6 lg:px-8">
           <div className="flex items-center gap-2">
             {/* Mobile sidebar trigger */}
             <Sheet open={mobileOpen} onOpenChange={setMobileOpen}>

@@ -22,20 +22,33 @@ export function StatCard({
   className,
 }: StatCardProps) {
   return (
-    <Card className={cn("gap-0 py-5", className)}>
-      <CardContent className="flex items-start justify-between gap-3 px-5">
+    <Card
+      className={cn(
+        "group relative gap-0 overflow-hidden py-0 transition-all duration-300 hover:-translate-y-0.5 hover:border-saffron/40 hover:shadow-warm-sm",
+        className
+      )}
+    >
+      {/* Soft decorative glow behind the icon */}
+      <span
+        aria-hidden="true"
+        className={cn(
+          "pointer-events-none absolute -top-8 -right-8 size-24 rounded-full opacity-30 blur-2xl transition-opacity duration-300 group-hover:opacity-50",
+          iconClassName
+        )}
+      />
+      <CardContent className="relative flex items-start justify-between gap-3 px-5 py-5">
         <div className="min-w-0">
-          <p className="text-xs font-medium tracking-wide text-muted-foreground uppercase">
+          <p className="text-[11px] font-semibold tracking-[0.14em] text-muted-foreground uppercase">
             {title}
           </p>
-          <p className="mt-2 truncate font-heading text-2xl font-semibold tracking-tight">
+          <p className="mt-2.5 truncate font-heading text-[1.7rem] leading-none font-semibold tracking-tight">
             {value}
           </p>
-          {hint ? <p className="mt-1 text-xs text-muted-foreground">{hint}</p> : null}
+          {hint ? <p className="mt-2 text-xs leading-relaxed text-muted-foreground">{hint}</p> : null}
         </div>
         <span
           className={cn(
-            "flex size-10 shrink-0 items-center justify-center rounded-xl",
+            "flex size-11 shrink-0 items-center justify-center rounded-2xl shadow-xs ring-1 ring-black/5 transition-transform duration-300 group-hover:scale-105",
             iconClassName
           )}
         >

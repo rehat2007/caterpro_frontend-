@@ -21,17 +21,17 @@ export function ErrorState({
   return (
     <div
       className={cn(
-        "flex flex-col items-center justify-center rounded-2xl border border-destructive/20 bg-red-50/60 px-6 py-12 text-center",
+        "flex flex-col items-center justify-center rounded-3xl border border-destructive/20 bg-red-50/60 px-6 py-12 text-center",
         className
       )}
     >
-      <span className="flex size-12 items-center justify-center rounded-2xl bg-red-100 text-destructive">
+      <span className="flex size-14 items-center justify-center rounded-2xl bg-gradient-to-br from-red-50 to-red-100 text-destructive ring-1 ring-red-200">
         <AlertTriangle className="size-6" />
       </span>
       <h3 className="mt-4 text-base font-semibold">{title}</h3>
-      <p className="mt-1 max-w-md text-sm text-muted-foreground">{message}</p>
+      <p className="mt-1 max-w-md text-sm leading-relaxed text-muted-foreground">{message}</p>
       {onRetry ? (
-        <Button variant="outline" size="sm" className="mt-4" onClick={onRetry}>
+        <Button variant="outline" size="sm" className="mt-5" onClick={onRetry}>
           <RotateCw /> Try again
         </Button>
       ) : null}
