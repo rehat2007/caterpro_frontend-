@@ -1,9 +1,16 @@
 import { cn } from "@/lib/utils";
-import { BOOKING_STATUS_CLASSES, BOOKING_STATUS_LABELS } from "@/lib/constants";
+import { BOOKING_STATUS_CLASSES, BOOKING_STATUS_LABELS, TRANSACTION_STATUS_LABELS } from "@/lib/constants";
 import type { BookingStatus, PaymentStatus, TransactionStatus } from "@/types";
-import { TRANSACTION_STATUS_LABELS } from "@/lib/constants";
 
-/** Colored pill for a booking status (Pending, Confirmed, In Progress, ...). */
+/** Shared chip base: compact rectangle + leading status dot (not a pill). */
+const BADGE_BASE =
+  "inline-flex items-center gap-1.5 rounded-md border px-2 py-0.5 text-[11px] leading-4 font-medium whitespace-nowrap";
+
+function StatusDot() {
+  return <span className="size-1.5 shrink-0 rounded-full bg-current opacity-70" aria-hidden="true" />;
+}
+
+/** Colored chip for a booking status (Pending, Confirmed, In Progress, ...). */
 export function BookingStatusBadge({
   status,
   className,
@@ -14,11 +21,12 @@ export function BookingStatusBadge({
   return (
     <span
       className={cn(
-        "inline-flex items-center rounded-full border px-2.5 py-0.5 text-xs font-medium whitespace-nowrap",
+        BADGE_BASE,
         BOOKING_STATUS_CLASSES[status] ?? "border-border bg-muted text-muted-foreground",
         className
       )}
     >
+      <StatusDot />
       {BOOKING_STATUS_LABELS[status] ?? status}
     </span>
   );
@@ -41,32 +49,27 @@ export function PaymentStatusBadge({
   const label = status === "paid" ? "Paid" : awaiting ? "Awaiting Payment" : "Unpaid";
   const classes =
     status === "paid"
-      ? "border-emerald-300 bg-emerald-50 text-emerald-800"
+      ? "border-emerald-200 bg-emerald-50 text-emerald-800"
       : awaiting
-        ? "border-saffron/50 bg-accent text-amber-800"
-        : "border-stone-300 bg-stone-100 text-stone-600";
+        ? "border-amber-300 bg-amber-50 text-amber-800"
+        : "border-stone-300 bg-stone-50 text-stone-600";
 
   return (
-    <span
-      className={cn(
-        "inline-flex items-center rounded-full border px-2.5 py-0.5 text-xs font-medium whitespace-nowrap",
-        classes,
-        className
-      )}
-    >
+    <span className={cn(BADGE_BASE, classes, className)}>
+      <StatusDot />
       {label}
     </span>
   );
 }
 
 const TX_CLASSES: Record<TransactionStatus, string> = {
-  pending: "border-amber-300 bg-amber-50 text-amber-800",
-  paid: "border-emerald-300 bg-emerald-50 text-emerald-800",
-  failed: "border-red-300 bg-red-50 text-red-700",
-  refunded: "border-violet-300 bg-violet-50 text-violet-700",
+  pending: "border-amber-200 bg-amber-50 text-amber-800",
+  paid: "border-emerald-200 bg-emerald-50 text-emerald-800",
+  failed: "border-red-200 bg-red-50 text-red-700",
+  refunded: "border-violet-200 bg-violet-50 text-violet-700",
 };
 
-/** Colored pill for a transaction status (Pending, Paid, Failed, Refunded). */
+/** Colored chip for a transaction status (Pending, Paid, Failed, Refunded). */
 export function TransactionStatusBadge({
   status,
   className,
@@ -75,13 +78,8 @@ export function TransactionStatusBadge({
   className?: string;
 }) {
   return (
-    <span
-      className={cn(
-        "inline-flex items-center rounded-full border px-2.5 py-0.5 text-xs font-medium whitespace-nowrap",
-        TX_CLASSES[status],
-        className
-      )}
-    >
+    <span className={cn(BADGE_BASE, TX_CLASSES[status], className)}>
+      <StatusDot />
       {TRANSACTION_STATUS_LABELS[status] ?? status}
     </span>
   );

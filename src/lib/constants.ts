@@ -35,13 +35,13 @@ export const BOOKING_STATUS_LABELS: Record<BookingStatus, string> = {
 
 /** Tailwind badge classes per booking status (warm, readable palette). */
 export const BOOKING_STATUS_CLASSES: Record<BookingStatus, string> = {
-  pending: "border-amber-300 bg-amber-50 text-amber-800",
-  confirmed: "border-sky-300 bg-sky-50 text-sky-800",
-  preparing: "border-indigo-300 bg-indigo-50 text-indigo-800",
-  in_progress: "border-orange-300 bg-orange-50 text-orange-800",
-  completed: "border-emerald-300 bg-emerald-50 text-emerald-800",
-  rejected: "border-red-300 bg-red-50 text-red-700",
-  cancelled: "border-stone-300 bg-stone-100 text-stone-600",
+  pending: "border-amber-200 bg-amber-50 text-amber-800",
+  confirmed: "border-sky-200 bg-sky-50 text-sky-800",
+  preparing: "border-indigo-200 bg-indigo-50 text-indigo-800",
+  in_progress: "border-orange-200 bg-orange-50 text-orange-800",
+  completed: "border-emerald-200 bg-emerald-50 text-emerald-800",
+  rejected: "border-red-200 bg-red-50 text-red-700",
+  cancelled: "border-stone-300 bg-stone-50 text-stone-600",
 };
 
 export const PAYMENT_STATUS_LABELS: Record<PaymentStatus, string> = {

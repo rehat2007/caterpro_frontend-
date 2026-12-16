@@ -8,7 +8,7 @@ interface SectionHeadingProps {
   className?: string;
 }
 
-/** Consistent section header: saffron eyebrow, serif title, accent bar, muted description. */
+/** Section header: quiet kicker, serif title, optional single-line description. */
 export function SectionHeading({
   eyebrow,
   title,
@@ -27,24 +27,15 @@ export function SectionHeading({
       )}
     >
       {eyebrow ? (
-        <p className="mb-3 inline-flex items-center gap-2 text-xs font-semibold tracking-[0.2em] text-paprika uppercase">
-          <span className="h-px w-6 bg-paprika/60" aria-hidden="true" />
+        <p className="text-[11px] font-semibold tracking-[0.16em] text-paprika uppercase">
           {eyebrow}
-          {centered ? <span className="h-px w-6 bg-paprika/60" aria-hidden="true" /> : null}
         </p>
       ) : null}
-      <h2 className="text-3xl font-semibold tracking-tight text-balance sm:text-4xl">
+      <h2 className={cn("text-[1.75rem] leading-tight font-semibold tracking-tight text-balance sm:text-[2.1rem]", eyebrow && "mt-2.5")}>
         {title}
       </h2>
-      <span
-        aria-hidden="true"
-        className={cn(
-          "mt-4 block h-1 w-14 rounded-full bg-gradient-to-r from-saffron to-paprika",
-          centered && "mx-auto"
-        )}
-      />
       {description ? (
-        <p className="mt-4 text-base leading-relaxed text-muted-foreground">
+        <p className={cn("mt-3 text-[15px] leading-relaxed text-muted-foreground", centered && "mx-auto max-w-xl")}>
           {description}
         </p>
       ) : null}

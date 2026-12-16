@@ -12,12 +12,12 @@ interface BrandLogoProps {
 }
 
 const SIZES = {
-  sm: { box: "size-8 rounded-lg", icon: "size-4", text: "text-lg" },
-  md: { box: "size-10 rounded-xl", icon: "size-5", text: "text-2xl" },
-  lg: { box: "size-12 rounded-2xl", icon: "size-6", text: "text-3xl" },
+  sm: { box: "size-7 rounded-md", icon: "size-4", text: "text-[1.05rem]" },
+  md: { box: "size-9 rounded-lg", icon: "size-[18px]", text: "text-[1.35rem]" },
+  lg: { box: "size-11 rounded-lg", icon: "size-5", text: "text-[1.9rem]" },
 } as const;
 
-/** CaterPro brand mark: saffron chef-hat badge + Fraunces wordmark. */
+/** CaterPro brand mark: saffron tile with chef hat + Fraunces wordmark. */
 export function BrandLogo({
   href = "/",
   variant = "dark",
@@ -27,23 +27,23 @@ export function BrandLogo({
   const s = SIZES[size];
 
   const content = (
-    <span className={cn("inline-flex items-center gap-2.5", className)}>
+    <span className={cn("inline-flex items-center gap-2", className)}>
       <span
         className={cn(
-          "flex shrink-0 items-center justify-center bg-saffron text-espresso shadow-sm",
+          "flex shrink-0 items-center justify-center bg-saffron text-espresso",
           s.box
         )}
       >
-        <ChefHat className={s.icon} strokeWidth={2.2} />
+        <ChefHat className={s.icon} strokeWidth={2.1} />
       </span>
       <span
         className={cn(
-          "font-heading font-semibold tracking-tight",
+          "font-heading font-semibold tracking-[-0.02em]",
           s.text,
           variant === "light" ? "text-cream" : "text-espresso"
         )}
       >
-        Cater<span className={variant === "light" ? "text-saffron" : "text-paprika"}>Pro</span>
+        CaterPro
       </span>
     </span>
   );

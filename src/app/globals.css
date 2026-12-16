@@ -48,83 +48,92 @@
   --radius-sm: calc(var(--radius) * 0.6);
   --radius-md: calc(var(--radius) * 0.8);
   --radius-lg: var(--radius);
-  --radius-xl: calc(var(--radius) * 1.4);
-  --radius-2xl: calc(var(--radius) * 1.8);
-  --radius-3xl: calc(var(--radius) * 2.2);
-  --radius-4xl: calc(var(--radius) * 2.6);
+  --radius-xl: calc(var(--radius) * 1.25);
+  --radius-2xl: calc(var(--radius) * 1.5);
+  --radius-3xl: calc(var(--radius) * 1.9);
+  --radius-4xl: calc(var(--radius) * 2.3);
 }
 
 /*
- * CaterPro visual identity — warm culinary palette
- * cream #FBF6EE · espresso #231A14 · saffron #E08A1E · paprika #C8452B · sage #5E7153
+ * CaterPro design system — warm editorial SaaS
+ * ---------------------------------------------------------------------------
+ * Paper #FAF7F2 · Ink #1F1A17 · Saffron #B36A1B · Paprika #AE452D · Sage #536B4E
+ * Quiet neutrals, hairline borders, restrained accent colour, 8px base radius.
+ * Typography (Fraunces display + Plus Jakarta Sans UI) carries the hierarchy.
  */
 :root {
-  --radius: 0.75rem;
-  --background: #fbf6ee;
-  --foreground: #231a14;
-  --card: #fffdf9;
-  --card-foreground: #231a14;
-  --popover: #fffdf9;
-  --popover-foreground: #231a14;
-  --primary: #231a14;
-  --primary-foreground: #fbf6ee;
-  --secondary: #f2e8d9;
-  --secondary-foreground: #231a14;
-  --muted: #f4ecdf;
-  --muted-foreground: #7b6a5a;
-  --accent: #fbeedb;
-  --accent-foreground: #231a14;
+  --radius: 0.5rem;
+
+  --background: #faf7f2;
+  --foreground: #1f1a17;
+  --card: #ffffff;
+  --card-foreground: #1f1a17;
+  --popover: #ffffff;
+  --popover-foreground: #1f1a17;
+
+  --primary: #1f1a17;
+  --primary-foreground: #faf7f2;
+  --secondary: #f1ebe1;
+  --secondary-foreground: #1f1a17;
+  --muted: #f3eee6;
+  --muted-foreground: #6f655c;
+  --accent: #f6eee2;
+  --accent-foreground: #1f1a17;
   --destructive: #b42318;
-  --border: #e8dccb;
-  --input: #e1d2bd;
-  --ring: #e08a1e;
-  --chart-1: #e08a1e;
-  --chart-2: #c8452b;
-  --chart-3: #5e7153;
-  --chart-4: #231a14;
-  --chart-5: #d9a441;
-  --sidebar: #fffdf9;
-  --sidebar-foreground: #231a14;
-  --sidebar-primary: #231a14;
-  --sidebar-primary-foreground: #fbf6ee;
-  --sidebar-accent: #f6ecdd;
-  --sidebar-accent-foreground: #231a14;
-  --sidebar-border: #e8dccb;
-  --sidebar-ring: #e08a1e;
-  --saffron: #e08a1e;
-  --paprika: #c8452b;
-  --sage: #5e7153;
-  --cream: #fbf6ee;
-  --espresso: #231a14;
+
+  --border: #e6ded2;
+  --input: #d9cfc0;
+  --ring: #b36a1b;
+
+  --chart-1: #b36a1b;
+  --chart-2: #ae452d;
+  --chart-3: #536b4e;
+  --chart-4: #1f1a17;
+  --chart-5: #c9a24a;
+
+  --sidebar: #f5f1e9;
+  --sidebar-foreground: #1f1a17;
+  --sidebar-primary: #1f1a17;
+  --sidebar-primary-foreground: #faf7f2;
+  --sidebar-accent: #ebe4d8;
+  --sidebar-accent-foreground: #1f1a17;
+  --sidebar-border: #e4dbcd;
+  --sidebar-ring: #b36a1b;
+
+  --saffron: #b36a1b;
+  --paprika: #ae452d;
+  --sage: #536b4e;
+  --cream: #faf7f2;
+  --espresso: #1f1a17;
 }
 
 .dark {
-  --background: #1a130f;
-  --foreground: #f7efe4;
-  --card: #231a14;
-  --card-foreground: #f7efe4;
-  --popover: #231a14;
-  --popover-foreground: #f7efe4;
-  --primary: #f2e3cc;
-  --primary-foreground: #231a14;
-  --secondary: #33261d;
-  --secondary-foreground: #f7efe4;
-  --muted: #2e231b;
-  --muted-foreground: #c4b3a1;
-  --accent: #3a2a1e;
-  --accent-foreground: #f7efe4;
+  --background: #171310;
+  --foreground: #f4eee5;
+  --card: #1f1a17;
+  --card-foreground: #f4eee5;
+  --popover: #1f1a17;
+  --popover-foreground: #f4eee5;
+  --primary: #f1e6d6;
+  --primary-foreground: #1f1a17;
+  --secondary: #2c241d;
+  --secondary-foreground: #f4eee5;
+  --muted: #28211b;
+  --muted-foreground: #b9aa9a;
+  --accent: #33281f;
+  --accent-foreground: #f4eee5;
   --destructive: #f97066;
-  --border: rgb(255 255 255 / 12%);
+  --border: rgb(255 255 255 / 11%);
   --input: rgb(255 255 255 / 16%);
-  --ring: #e08a1e;
-  --sidebar: #201812;
-  --sidebar-foreground: #f7efe4;
-  --sidebar-primary: #e08a1e;
-  --sidebar-primary-foreground: #231a14;
-  --sidebar-accent: #33261d;
-  --sidebar-accent-foreground: #f7efe4;
-  --sidebar-border: rgb(255 255 255 / 10%);
-  --sidebar-ring: #e08a1e;
+  --ring: #d38b3a;
+  --sidebar: #1b1612;
+  --sidebar-foreground: #f4eee5;
+  --sidebar-primary: #d38b3a;
+  --sidebar-primary-foreground: #1f1a17;
+  --sidebar-accent: #2c241d;
+  --sidebar-accent-foreground: #f4eee5;
+  --sidebar-border: rgb(255 255 255 / 9%);
+  --sidebar-ring: #d38b3a;
 }
 
 @layer base {
@@ -133,11 +142,15 @@
   }
 
   html {
-    @apply scroll-smooth font-sans;
+    @apply font-sans;
+    scroll-behavior: smooth;
+    -webkit-tap-highlight-color: transparent;
   }
 
   body {
     @apply bg-background text-foreground antialiased;
+    font-feature-settings: "cv02", "cv03", "cv04";
+    text-rendering: optimizeLegibility;
   }
 
   h1,
@@ -145,11 +158,12 @@
   h3,
   h4 {
     @apply font-heading;
+    letter-spacing: -0.015em;
   }
 
   ::selection {
-    background-color: #f6d7a8;
-    color: #231a14;
+    background-color: #f0d9b5;
+    color: #1f1a17;
   }
 }
 
@@ -157,6 +171,47 @@
   html {
     scroll-behavior: auto;
   }
+}
+
+/* ---------------------------------------------------------------------------
+ * Elevation helpers — matched to the warm shadow tint, used sparingly.
+ * (Kept as utilities so components can opt into consistent depth.)
+ * ------------------------------------------------------------------------- */
+.shadow-warm {
+  box-shadow:
+    0 1px 2px rgb(31 26 23 / 0.05),
+    0 18px 40px -24px rgb(31 26 23 / 0.28);
+}
+
+.shadow-warm-sm {
+  box-shadow:
+    0 1px 2px rgb(31 26 23 / 0.05),
+    0 10px 24px -18px rgb(31 26 23 / 0.22);
+}
+
+/* Quiet scrollbar */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #d5cbbc;
+  border-radius: 999px;
+  border: 2px solid var(--background);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #bfb2a0;
+}
+
+.dark ::-webkit-scrollbar-thumb {
+  background: #3d332a;
+  border-color: var(--background);
 }
 
 /* ---------- react-big-calendar theme tweaks (manager event calendar) ---------- */
@@ -172,17 +227,20 @@
 
 .caterpro-calendar .rbc-toolbar-label {
   font-family: var(--font-fraunces), serif;
-  font-size: 1.15rem;
+  font-size: 1.05rem;
   font-weight: 600;
+  letter-spacing: -0.01em;
 }
 
 .caterpro-calendar .rbc-toolbar button {
   border-color: var(--border);
-  border-radius: 0.5rem;
+  border-radius: 8px;
   color: var(--foreground);
   background-color: var(--card);
   font-size: 0.8rem;
+  font-weight: 500;
   padding: 0.35rem 0.7rem;
+  box-shadow: none;
 }
 
 .caterpro-calendar .rbc-toolbar button:hover {
@@ -201,7 +259,7 @@
 .caterpro-calendar .rbc-time-view,
 .caterpro-calendar .rbc-agenda-view table {
   border-color: var(--border);
-  border-radius: 0.75rem;
+  border-radius: 10px;
   overflow: hidden;
   background-color: var(--card);
 }
@@ -219,9 +277,9 @@
 
 .caterpro-calendar .rbc-header {
   padding: 0.5rem 0;
-  font-size: 0.75rem;
+  font-size: 0.7rem;
   font-weight: 600;
-  letter-spacing: 0.04em;
+  letter-spacing: 0.06em;
   text-transform: uppercase;
   color: var(--muted-foreground);
 }
@@ -237,6 +295,7 @@
 .caterpro-calendar .rbc-date-cell {
   padding: 4px 6px;
   font-size: 0.8rem;
+  font-variant-numeric: tabular-nums;
 }
 
 .caterpro-calendar .rbc-show-more {
@@ -247,83 +306,4 @@
 
 .caterpro-calendar .rbc-agenda-view table.rbc-agenda-table {
   color: var(--foreground);
-}
-
-
-/* ==========================================================================
-   CaterPro UI polish utilities
-   ========================================================================== */
-
-/* Decorative dotted / grid patterns (use with text-espresso/10 etc.) */
-.pattern-dots {
-  background-image: radial-gradient(currentColor 1.2px, transparent 1.2px);
-  background-size: 18px 18px;
-}
-
-.pattern-grid {
-  background-image:
-    linear-gradient(to right, rgb(35 26 20 / 0.045) 1px, transparent 1px),
-    linear-gradient(to bottom, rgb(35 26 20 / 0.045) 1px, transparent 1px);
-  background-size: 34px 34px;
-}
-
-/* Warm, soft elevation shadows */
-.shadow-warm {
-  box-shadow: 0 24px 48px -20px rgb(35 26 20 / 0.28);
-}
-
-.shadow-warm-sm {
-  box-shadow: 0 10px 28px -14px rgb(35 26 20 / 0.22);
-}
-
-/* Gentle floating animation for hero decorations */
-@keyframes caterpro-float {
-  0%,
-  100% {
-    transform: translateY(0);
-  }
-  50% {
-    transform: translateY(-8px);
-  }
-}
-
-.animate-floaty {
-  animation: caterpro-float 6s ease-in-out infinite;
-}
-
-.animate-floaty-delayed {
-  animation: caterpro-float 7s ease-in-out 1.2s infinite;
-}
-
-/* Warm custom scrollbar */
-::-webkit-scrollbar {
-  width: 10px;
-  height: 10px;
-}
-
-::-webkit-scrollbar-track {
-  background: transparent;
-}
-
-::-webkit-scrollbar-thumb {
-  background: #d8c7b0;
-  border-radius: 999px;
-  border: 2px solid var(--background);
-}
-
-::-webkit-scrollbar-thumb:hover {
-  background: #c3ad92;
-}
-
-.dark ::-webkit-scrollbar-thumb {
-  background: #4a382b;
-  border-color: var(--background);
-}
-
-/* Respect reduced motion preferences for the decorative animations */
-@media (prefers-reduced-motion: reduce) {
-  .animate-floaty,
-  .animate-floaty-delayed {
-    animation: none;
-  }
 }
