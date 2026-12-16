@@ -12,6 +12,7 @@ import {
   ArrowRight,
   BadgeCheck,
   CalendarCheck2,
+  Check,
   CheckCircle2,
   ClipboardCheck,
   Clock,
@@ -25,7 +26,6 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
-import { Badge } from "@/components/ui/badge";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Reveal } from "@/components/shared/reveal";
 import { Spinner } from "@/components/shared/spinner";
@@ -133,13 +133,16 @@ export function PartnerOnboarding() {
         {/* RIGHT: application / status card */}
         <Reveal delay={0.1} className="lg:sticky lg:top-24">
           <Card className="gap-0 py-0">
-            <CardHeader className="border-b border-border">
-              <CardTitle className="text-base">Catering Partner Application</CardTitle>
+            <CardHeader className="border-b border-border px-5 py-4 sm:px-6">
+              <p className="text-[11px] font-semibold tracking-[0.16em] text-paprika uppercase">
+                Partner application
+              </p>
+              <CardTitle className="text-[17px]">Catering Partner Application</CardTitle>
               <CardDescription>
-                Catering Manager accounts are created only after approval by a CaterPro admin.
+                Catering Manager accounts are reviewed and approved by a CaterPro admin before going live.
               </CardDescription>
             </CardHeader>
-            <CardContent>
+            <CardContent className="px-5 py-5 sm:px-6 sm:py-6">
               {sessionPending ? (
                 <div className="space-y-3">
                   <Skeleton className="h-5 w-40" />
@@ -148,41 +151,76 @@ export function PartnerOnboarding() {
                   <Skeleton className="h-24 w-full" />
                 </div>
               ) : !user ? (
-                <div className="text-center">
-                  <span className="mx-auto flex size-12 items-center justify-center rounded-lg bg-accent text-saffron">
-                    <Store className="size-7" />
-                  </span>
-                  <h3 className="mt-4 font-heading text-xl font-semibold">Sign in to apply</h3>
-                  <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-                    Applications are linked to your CaterPro customer account so we can verify who you are. Sign in or
-                    create a free account, then submit your business details.
-                  </p>
-                  <div className="mt-5 flex flex-col gap-2">
-                    <Button asChild className="h-10">
-                      <Link href="/login?next=/partner">
-                        Sign in to Apply <ArrowRight />
-                      </Link>
-                    </Button>
-                    <Button asChild variant="outline" className="h-10">
-                      <Link href="/register?next=/partner">Create a Customer Account</Link>
-                    </Button>
+                <div>
+                  <div className="flex items-start gap-3">
+                    <span className="flex size-9 shrink-0 items-center justify-center rounded-lg border border-border bg-accent text-paprika">
+                      <Store className="size-4" />
+                    </span>
+                    <div>
+                      <h3 className="font-heading text-[17px] leading-snug font-semibold tracking-tight">
+                        Sign in to apply
+                      </h3>
+                      <p className="mt-1 text-[13px] leading-relaxed text-muted-foreground">
+                        Applications are linked to your CaterPro customer account so we can verify who you
+                        are before reviewing your business.
+                      </p>
+                    </div>
                   </div>
+
+                  <div className="mt-5 rounded-lg border border-border bg-background/70 px-4 py-3.5">
+                    <p className="text-[11px] font-semibold tracking-[0.14em] text-muted-foreground uppercase">
+                      What you&apos;ll need
+                    </p>
+                    <ul className="mt-2.5 space-y-2.5 text-[13px]">
+                      <li className="flex items-start gap-2.5">
+                        <Check className="mt-0.5 size-3.5 shrink-0 text-sage" strokeWidth={2.5} />
+                        <span>Your business name and a contact number</span>
+                      </li>
+                      <li className="flex items-start gap-2.5">
+                        <Check className="mt-0.5 size-3.5 shrink-0 text-sage" strokeWidth={2.5} />
+                        <span>A short description of your menus and service area</span>
+                      </li>
+                      <li className="flex items-start gap-2.5">
+                        <Check className="mt-0.5 size-3.5 shrink-0 text-sage" strokeWidth={2.5} />
+                        <span>A CaterPro customer account — free to create, takes a minute</span>
+                      </li>
+                    </ul>
+                  </div>
+
+                  <Button asChild className="mt-5 h-10 w-full">
+                    <Link href="/login?next=/partner">
+                      Sign in to apply <ArrowRight />
+                    </Link>
+                  </Button>
+                  <p className="mt-3.5 text-center text-[13px] text-muted-foreground">
+                    New to CaterPro?{" "}
+                    <Link
+                      href="/register?next=/partner"
+                      className="font-medium text-foreground underline underline-offset-4 hover:text-paprika"
+                    >
+                      Create a customer account
+                    </Link>
+                  </p>
                 </div>
               ) : role === "manager" ? (
-                <div className="text-center">
-                  <span className="mx-auto flex size-12 items-center justify-center rounded-lg bg-emerald-50 text-emerald-700">
-                    <BadgeCheck className="size-7" />
-                  </span>
-                  <h3 className="mt-4 font-heading text-xl font-semibold">
-                    {isActive ? "You're already a Catering Partner" : "Your partner account is inactive"}
-                  </h3>
-                  <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-                    {isActive
-                      ? "Your account has Catering Manager access. Head to your dashboard to manage packages, bookings and events."
-                      : "Your manager account has been deactivated by an administrator. Please contact the CaterPro team for help."}
-                  </p>
+                <div>
+                  <div className="flex items-start gap-3">
+                    <span className="flex size-9 shrink-0 items-center justify-center rounded-lg border border-emerald-200 bg-emerald-50 text-emerald-700">
+                      <BadgeCheck className="size-4" />
+                    </span>
+                    <div>
+                      <h3 className="font-heading text-[17px] leading-snug font-semibold tracking-tight">
+                        {isActive ? "You're already a Catering Partner" : "Your partner account is inactive"}
+                      </h3>
+                      <p className="mt-1 text-[13px] leading-relaxed text-muted-foreground">
+                        {isActive
+                          ? "Your account has Catering Manager access. Head to your dashboard to manage packages, bookings and events."
+                          : "Your manager account has been deactivated by an administrator. Please contact the CaterPro team for help."}
+                      </p>
+                    </div>
+                  </div>
                   {isActive ? (
-                    <Button asChild className="mt-5 h-10">
+                    <Button asChild className="mt-5 h-10 w-full">
                       <Link href="/dashboard/manager">
                         Open Manager Dashboard <ArrowRight />
                       </Link>
@@ -190,15 +228,21 @@ export function PartnerOnboarding() {
                   ) : null}
                 </div>
               ) : role === "admin" ? (
-                <div className="text-center">
-                  <span className="mx-auto flex size-12 items-center justify-center rounded-lg bg-accent text-saffron">
-                    <BadgeCheck className="size-7" />
-                  </span>
-                  <h3 className="mt-4 font-heading text-xl font-semibold">You&apos;re signed in as an Admin</h3>
-                  <p className="mt-2 text-sm text-muted-foreground">
-                    Review partner applications and manage managers from the admin dashboard.
-                  </p>
-                  <Button asChild className="mt-5 h-10">
+                <div>
+                  <div className="flex items-start gap-3">
+                    <span className="flex size-9 shrink-0 items-center justify-center rounded-lg border border-border bg-accent text-paprika">
+                      <BadgeCheck className="size-4" />
+                    </span>
+                    <div>
+                      <h3 className="font-heading text-[17px] leading-snug font-semibold tracking-tight">
+                        You&apos;re signed in as an Admin
+                      </h3>
+                      <p className="mt-1 text-[13px] leading-relaxed text-muted-foreground">
+                        Review partner applications and manage managers from the admin dashboard.
+                      </p>
+                    </div>
+                  </div>
+                  <Button asChild className="mt-5 h-10 w-full">
                     <Link href="/dashboard/admin/managers?tab=requests">
                       Open Partner Requests <ArrowRight />
                     </Link>
@@ -264,7 +308,7 @@ function CustomerApplication({ userEmail, userName, userPhone }: { userEmail: st
 
   if (requestQuery.isError) {
     return (
-      <div className="rounded-xl border border-destructive/25 bg-red-50 px-4 py-3 text-sm text-red-700">
+      <div className="rounded-lg border border-destructive/20 bg-red-50 px-3.5 py-2.5 text-sm text-red-700">
         We couldn&apos;t check your application status. Please refresh the page to try again.
       </div>
     );
@@ -274,37 +318,43 @@ function CustomerApplication({ userEmail, userName, userPhone }: { userEmail: st
   if (latest?.status === "pending") {
     return (
       <div>
-        <span className="mx-auto flex size-12 items-center justify-center rounded-lg bg-amber-50 text-amber-700">
-          <Clock className="size-7" />
-        </span>
-        <h3 className="mt-4 text-center font-heading text-xl font-semibold">Application under review</h3>
-        <p className="mt-2 text-center text-sm text-muted-foreground">
-          Thanks {userName.split(" ")[0]}! Our team is reviewing your application. You&apos;ll receive a notification
-          and an email as soon as it&apos;s approved or if we need more details.
-        </p>
-        <dl className="mt-5 space-y-2.5 rounded-xl border border-border bg-background/60 p-4 text-sm">
-          <div className="flex items-center justify-between gap-3">
-            <dt className="text-muted-foreground">Status</dt>
-            <dd><Badge className="border-0 bg-amber-100 text-amber-800 hover:bg-amber-100">Pending review</Badge></dd>
+        <div className="flex items-start gap-3">
+          <span className="flex size-9 shrink-0 items-center justify-center rounded-lg border border-amber-200 bg-amber-50 text-amber-700">
+            <Clock className="size-4" />
+          </span>
+          <div>
+            <h3 className="font-heading text-[17px] leading-snug font-semibold tracking-tight">
+              Application under review
+            </h3>
+            <p className="mt-1 text-[13px] leading-relaxed text-muted-foreground">
+              Thanks {userName.split(" ")[0]}! Our team is reviewing your application. You&apos;ll receive a
+              notification and an email as soon as it&apos;s approved or if we need more details.
+            </p>
           </div>
-          <div className="flex justify-between gap-3">
+        </div>
+        <dl className="mt-5 divide-y divide-border rounded-lg border border-border bg-background/70 px-4 text-sm">
+          <div className="flex items-center justify-between gap-3 py-2.5">
+            <dt className="text-muted-foreground">Status</dt>
+            <dd className="text-[13px] font-medium text-amber-800">Pending review</dd>
+          </div>
+          <div className="flex justify-between gap-3 py-2.5">
             <dt className="text-muted-foreground">Business name</dt>
             <dd className="text-right font-medium">{latest.businessName}</dd>
           </div>
-          <div className="flex justify-between gap-3">
+          <div className="flex justify-between gap-3 py-2.5">
             <dt className="text-muted-foreground">Contact number</dt>
             <dd className="font-medium">{latest.contactNumber}</dd>
           </div>
-          <div className="flex justify-between gap-3">
+          <div className="flex justify-between gap-3 py-2.5">
             <dt className="text-muted-foreground">Submitted</dt>
             <dd className="font-medium">{format(new Date(latest.createdAt), "dd MMM yyyy")}</dd>
           </div>
-          <div>
+          <div className="py-3">
             <dt className="text-muted-foreground">Description</dt>
             <dd className="mt-1 text-xs leading-relaxed text-muted-foreground">{latest.description}</dd>
           </div>
         </dl>
-        <p className="mt-4 rounded-xl bg-muted/70 p-3 text-xs text-muted-foreground">
+        <p className="mt-4 rounded-lg bg-muted/70 p-3 text-xs text-muted-foreground">
           Applied with <span className="font-medium text-foreground">{userEmail}</span>. You can keep using your
           customer account normally while you wait.
         </p>
@@ -316,7 +366,7 @@ function CustomerApplication({ userEmail, userName, userPhone }: { userEmail: st
   return (
     <div>
       {latest?.status === "rejected" ? (
-        <div className="mb-5 flex items-start gap-2.5 rounded-xl border border-amber-300 bg-amber-50 px-4 py-3 text-sm text-amber-900">
+        <div className="mb-5 flex items-start gap-2.5 rounded-lg border border-amber-200 bg-amber-50 px-3.5 py-2.5 text-sm text-amber-900">
           <AlertCircle className="mt-0.5 size-4 shrink-0" />
           <div>
             <p className="font-semibold">Your previous application wasn&apos;t approved</p>
@@ -325,7 +375,7 @@ function CustomerApplication({ userEmail, userName, userPhone }: { userEmail: st
           </div>
         </div>
       ) : (
-        <p className="mb-5 flex items-start gap-2 rounded-xl border border-border bg-accent/60 p-3 text-xs leading-relaxed text-espresso">
+        <p className="mb-5 flex items-start gap-2 rounded-lg border border-border bg-accent/60 px-3.5 py-2.5 text-xs leading-relaxed text-espresso">
           <CheckCircle2 className="mt-0.5 size-4 shrink-0 text-saffron" />
           Applying as <span className="font-semibold">{userName}</span> ({userEmail}). Once approved, your account is
           upgraded to a Catering Manager with a business profile.
@@ -333,7 +383,7 @@ function CustomerApplication({ userEmail, userName, userPhone }: { userEmail: st
       )}
 
       {formError ? (
-        <p role="alert" className="mb-4 rounded-xl border border-destructive/25 bg-red-50 px-4 py-3 text-sm text-red-700">{formError}</p>
+        <p role="alert" className="mb-4 rounded-lg border border-destructive/20 bg-red-50 px-3.5 py-2.5 text-sm text-red-700">{formError}</p>
       ) : null}
 
       <form onSubmit={handleSubmit(onSubmit)} className="space-y-4" noValidate>
