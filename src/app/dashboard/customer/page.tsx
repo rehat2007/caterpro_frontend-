@@ -1,11 +1,9 @@
-/** Placeholder overview — replaced with the real Customer dashboard in the bookings phase. */
-export default function CustomerOverviewPlaceholder() {
-  return (
-    <div>
-      <h1 className="font-heading text-2xl font-semibold tracking-tight">Customer Overview</h1>
-      <p className="mt-1 text-sm text-muted-foreground">
-        Your bookings and payments at a glance will appear here.
-      </p>
-    </div>
-  );
+import type { Metadata } from "next";
+import { CustomerOverview } from "@/components/dashboard/customer-overview";
+
+export const metadata: Metadata = { title: "Customer Dashboard" };
+
+/** /dashboard/customer — protected by the customer layout guard. */
+export default function CustomerDashboardPage() {
+  return <CustomerOverview />;
 }
