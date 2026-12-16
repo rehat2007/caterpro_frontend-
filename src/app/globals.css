@@ -249,3 +249,81 @@
   color: var(--foreground);
 }
 
+
+/* ==========================================================================
+   CaterPro UI polish utilities
+   ========================================================================== */
+
+/* Decorative dotted / grid patterns (use with text-espresso/10 etc.) */
+.pattern-dots {
+  background-image: radial-gradient(currentColor 1.2px, transparent 1.2px);
+  background-size: 18px 18px;
+}
+
+.pattern-grid {
+  background-image:
+    linear-gradient(to right, rgb(35 26 20 / 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(35 26 20 / 0.045) 1px, transparent 1px);
+  background-size: 34px 34px;
+}
+
+/* Warm, soft elevation shadows */
+.shadow-warm {
+  box-shadow: 0 24px 48px -20px rgb(35 26 20 / 0.28);
+}
+
+.shadow-warm-sm {
+  box-shadow: 0 10px 28px -14px rgb(35 26 20 / 0.22);
+}
+
+/* Gentle floating animation for hero decorations */
+@keyframes caterpro-float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+.animate-floaty {
+  animation: caterpro-float 6s ease-in-out infinite;
+}
+
+.animate-floaty-delayed {
+  animation: caterpro-float 7s ease-in-out 1.2s infinite;
+}
+
+/* Warm custom scrollbar */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #d8c7b0;
+  border-radius: 999px;
+  border: 2px solid var(--background);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #c3ad92;
+}
+
+.dark ::-webkit-scrollbar-thumb {
+  background: #4a382b;
+  border-color: var(--background);
+}
+
+/* Respect reduced motion preferences for the decorative animations */
+@media (prefers-reduced-motion: reduce) {
+  .animate-floaty,
+  .animate-floaty-delayed {
+    animation: none;
+  }
+}
