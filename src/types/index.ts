@@ -76,7 +76,7 @@ export interface CateringPackage {
   _id: string;
   name: string;
   description: string;
-  category: Pick<Category, "_id" | "name" | "slug"> | string;
+  category: Pick<Category, "_id" | "name" | "slug"> | null;
   image: string;
   gallery?: string[];
   pricePerPerson: number;
@@ -84,12 +84,25 @@ export interface CateringPackage {
   menuItems: MenuItem[];
   additionalInfo?: string;
   isPublished: boolean;
+  isHidden?: boolean;
+  isDeleted?: boolean;
   isFeatured?: boolean;
   ratingAvg: number;
   ratingCount: number;
-  manager?: ManagerSummary;
+  managerId?: string;
+  manager?: ManagerSummary | null;
   createdAt: string;
   updatedAt: string;
+}
+
+export interface Testimonial {
+  _id: string;
+  customerName: string;
+  customerImage: string;
+  packageName: string;
+  rating: number;
+  comment: string;
+  createdAt: string;
 }
 
 export interface BookingStatusHistoryEntry {
