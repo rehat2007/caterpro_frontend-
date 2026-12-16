@@ -1,26 +1,160 @@
 @import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+@custom-variant dark (&:is(.dark *));
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
+  --font-sans: var(--font-jakarta);
+  --font-heading: var(--font-fraunces);
   --font-mono: var(--font-geist-mono);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  /* CaterPro brand tokens */
+  --color-saffron: var(--saffron);
+  --color-paprika: var(--paprika);
+  --color-sage: var(--sage);
+  --color-cream: var(--cream);
+  --color-espresso: var(--espresso);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+/*
+ * CaterPro visual identity — warm culinary palette
+ * cream #FBF6EE · espresso #231A14 · saffron #E08A1E · paprika #C8452B · sage #5E7153
+ */
+:root {
+  --radius: 0.75rem;
+  --background: #fbf6ee;
+  --foreground: #231a14;
+  --card: #fffdf9;
+  --card-foreground: #231a14;
+  --popover: #fffdf9;
+  --popover-foreground: #231a14;
+  --primary: #231a14;
+  --primary-foreground: #fbf6ee;
+  --secondary: #f2e8d9;
+  --secondary-foreground: #231a14;
+  --muted: #f4ecdf;
+  --muted-foreground: #7b6a5a;
+  --accent: #fbeedb;
+  --accent-foreground: #231a14;
+  --destructive: #b42318;
+  --border: #e8dccb;
+  --input: #e1d2bd;
+  --ring: #e08a1e;
+  --chart-1: #e08a1e;
+  --chart-2: #c8452b;
+  --chart-3: #5e7153;
+  --chart-4: #231a14;
+  --chart-5: #d9a441;
+  --sidebar: #fffdf9;
+  --sidebar-foreground: #231a14;
+  --sidebar-primary: #231a14;
+  --sidebar-primary-foreground: #fbf6ee;
+  --sidebar-accent: #f6ecdd;
+  --sidebar-accent-foreground: #231a14;
+  --sidebar-border: #e8dccb;
+  --sidebar-ring: #e08a1e;
+  --saffron: #e08a1e;
+  --paprika: #c8452b;
+  --sage: #5e7153;
+  --cream: #fbf6ee;
+  --espresso: #231a14;
+}
+
+.dark {
+  --background: #1a130f;
+  --foreground: #f7efe4;
+  --card: #231a14;
+  --card-foreground: #f7efe4;
+  --popover: #231a14;
+  --popover-foreground: #f7efe4;
+  --primary: #f2e3cc;
+  --primary-foreground: #231a14;
+  --secondary: #33261d;
+  --secondary-foreground: #f7efe4;
+  --muted: #2e231b;
+  --muted-foreground: #c4b3a1;
+  --accent: #3a2a1e;
+  --accent-foreground: #f7efe4;
+  --destructive: #f97066;
+  --border: rgb(255 255 255 / 12%);
+  --input: rgb(255 255 255 / 16%);
+  --ring: #e08a1e;
+  --sidebar: #201812;
+  --sidebar-foreground: #f7efe4;
+  --sidebar-primary: #e08a1e;
+  --sidebar-primary-foreground: #231a14;
+  --sidebar-accent: #33261d;
+  --sidebar-accent-foreground: #f7efe4;
+  --sidebar-border: rgb(255 255 255 / 10%);
+  --sidebar-ring: #e08a1e;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+
+  html {
+    @apply scroll-smooth font-sans;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply font-heading;
+  }
+
+  ::selection {
+    background-color: #f6d7a8;
+    color: #231a14;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
 }

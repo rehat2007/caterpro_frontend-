@@ -1,36 +1,89 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# CaterPro — Frontend (Client)
+
+**CaterPro** is a catering service management platform that connects customers with professional catering businesses. Customers explore fixed-price catering packages, request bookings for their events, track progress, and pay the full amount only after the service is completed. Catering managers manage packages, menus, booking requests and events; admins manage the whole platform.
+
+> This repository contains the **Next.js frontend**. The Express + MongoDB API lives in the separate `caterpro-server` repository.
+
+## Status
+
+Phase 1 boilerplate is complete: project scaffolding, design tokens, shadcn/ui, Better Auth wiring, JWT API client, shared types/helpers and folder structure. Feature pages are built in the following phases (see `PLAN.md`).
+
+## Tech Stack
+
+- Next.js 16 (App Router) + React 19 + TypeScript
+- Tailwind CSS v4 + shadcn/ui (`radix-nova` style)
+- Better Auth (`better-auth` + MongoDB adapter + `jwt` plugin + Google OAuth)
+- TanStack Query, React Hook Form, Zod
+- Motion (Framer Motion), Recharts, lucide-react, sonner
+- react-markdown (AI assistant), react-big-calendar + date-fns (event calendar)
 
 ## Getting Started
 
-First, run the development server:
-
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+cp .env.example .env.local   # then fill in real values
+npm run dev                  # http://localhost:3000
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+The Express backend must run on `http://localhost:5000` (see `NEXT_PUBLIC_API_URL`).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+### Scripts
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+| Script | Purpose |
+|---|---|
+| `npm run dev` | Start the dev server |
+| `npm run build` | Production build |
+| `npm run start` | Start production server |
+| `npm run lint` | ESLint |
 
-## Learn More
+## Environment Variables
 
-To learn more about Next.js, take a look at the following resources:
+| Variable | Description |
+|---|---|
+| `NEXT_PUBLIC_APP_URL` | Public URL of the frontend (`http://localhost:3000` in dev) |
+| `NEXT_PUBLIC_API_URL` | Express API base URL including `/api` |
+| `MONGODB_URI` | MongoDB Atlas URI (server-side only; used by Better Auth) |
+| `MONGODB_DB_NAME` | Database name (default `caterpro`) |
+| `BETTER_AUTH_SECRET` | Long random secret for Better Auth |
+| `BETTER_AUTH_URL` | Must equal the public frontend URL (cookies + JWT issuer) |
+| `GOOGLE_CLIENT_ID` / `GOOGLE_CLIENT_SECRET` | Google OAuth credentials (redirect URI: `${BETTER_AUTH_URL}/api/auth/callback/google`) |
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Folder Structure
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+```
+src/
+├── app/                       # App Router pages & layouts
+│   ├── api/auth/[...all]/     # Better Auth route handler
+│   ├── layout.tsx             # Fonts, metadata, providers
+│   ├── page.tsx               # Placeholder home (real Home in Phase 2/5)
+│   └── globals.css            # Tailwind v4 + CaterPro theme tokens
+├── components/
+│   ├── ui/                    # shadcn/ui primitives
+│   ├── providers.tsx          # React Query + Tooltip + Toaster
+│   └── {layout,home,packages,bookings,dashboard,manager,admin,payments,ai,shared}/
+├── lib/
+│   ├── auth.ts                # Better Auth server config (role/isActive via additionalFields)
+│   ├── auth-client.ts         # Better Auth React client (+ jwtClient, inferAdditionalFields)
+│   ├── api.ts                 # apiFetch / apiUploadImage / apiDownload with Bearer JWT
+│   ├── constants.ts           # Roles, statuses, nav links, price presets
+│   ├── format.ts              # BDT/date formatting helpers
+│   └── validations/           # Zod schemas (auth schemas included)
+├── hooks/
+└── types/                     # Shared TypeScript interfaces
+```
 
-## Deploy on Vercel
+## How Authentication Works
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+1. Better Auth runs in Next.js at `/api/auth/*` and stores `user`, `session`, `account`, `verification` and `jwks` in MongoDB.
+2. `role` (`customer | manager | admin`) and `isActive` are Better Auth **additional fields with `input: false`** — clients can never set them at sign-up; only the backend Admin APIs change them.
+3. `lib/api.ts` calls `authClient.token()` (JWT plugin), caches the short-lived token and sends `Authorization: Bearer <jwt>` to Express. Express verifies it against `${BETTER_AUTH_URL}/api/auth/jwks` and loads the fresh user from the database for role checks.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Brand
+
+Warm culinary palette: cream `#FBF6EE`, espresso `#231A14`, saffron `#E08A1E`, paprika `#C8452B`, sage `#5E7153`. Fonts: **Fraunces** (display) + **Plus Jakarta Sans** (body). Tokens live in `src/app/globals.css` (`bg-saffron`, `text-espresso`, `font-heading`, chart/sidebar colors, etc.).
+
+## npm Packages Used
+
+**Runtime:** `next`, `react`, `react-dom`, `better-auth`, `mongodb`, `@tanstack/react-query`, `react-hook-form`, `zod`, `@hookform/resolvers`, `motion`, `date-fns`, `react-markdown`, `react-big-calendar`, `recharts`, `sonner`, `next-themes`, `lucide-react`, `radix-ui`, `class-variance-authority`, `cn`, `tw-animate-css`, `shadcn` (CLI/runtime helpers)
+
+**Dev:** `typescript`, `@types/node`, `@types/react`, `@types/react-dom`, `@types/react-big-calendar`, `tailwindcss`, `@tailwindcss/turbopack`, `eslint`, `eslint-config-next`
