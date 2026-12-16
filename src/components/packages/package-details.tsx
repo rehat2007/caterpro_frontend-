@@ -24,6 +24,7 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { ErrorState } from "@/components/shared/error-state";
 import { StarRating } from "@/components/shared/star-rating";
 import { Spinner } from "@/components/shared/spinner";
+import { WishlistButton } from "@/components/packages/wishlist-button";
 import { BookingRequestModal } from "@/components/bookings/booking-request-modal";
 import { apiGet, ApiError } from "@/lib/api";
 import { useSession } from "@/lib/auth-client";
@@ -124,6 +125,8 @@ export function PackageDetails({ id }: { id: string }) {
             </p>
           ) : null}
         </div>
+        {/* Wishlist toggle for signed-in customers */}
+        <WishlistButton variant="button" packageId={pkg._id} />
       </div>
 
       <div className="mt-8 grid items-start gap-8 lg:grid-cols-[1fr_380px]">
