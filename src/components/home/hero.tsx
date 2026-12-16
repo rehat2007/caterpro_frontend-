@@ -5,11 +5,11 @@ import { Button } from "@/components/ui/button";
 import { Reveal } from "@/components/shared/reveal";
 
 const HERO_IMAGE =
-  "https://images.unsplash.com/photo-1555244162-803834f70033?auto=format&fit=crop&w=1100&q=80";
+  "https://images.unsplash.com/photo-1555244162-803834f70033?auto=format&fit=crop&w=1200&q=85";
 const HERO_IMAGE_SMALL =
-  "https://images.unsplash.com/photo-1519225421980-715cb0215aed?auto=format&fit=crop&w=600&q=80";
+  "https://images.unsplash.com/photo-1519225421980-715cb0215aed?auto=format&fit=crop&w=800&q=85";
 const HERO_IMAGE_THIRD =
-  "https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&fit=crop&w=500&q=80";
+  "https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&fit=crop&w=500&q=85";
 
 const HERO_FACTS = [
   { value: "5+", label: "Catering categories" },
@@ -116,44 +116,58 @@ export function Hero() {
         </div>
 
         {/* Right: image collage */}
-        <Reveal delay={0.15} className="relative mx-auto w-full max-w-xl lg:max-w-none">
+        <Reveal delay={0.15} className="relative mx-auto w-full max-w-xl pb-10 sm:pb-12 lg:max-w-none">
           {/* Decorative backdrop elements */}
-          <div className="pattern-dots pointer-events-none absolute -top-8 -right-6 size-40 text-saffron/50" />
-          <div className="pointer-events-none absolute -bottom-10 -left-8 size-44 rounded-full border-[14px] border-saffron/25" />
+          <div className="pattern-dots pointer-events-none absolute -top-6 right-0 size-36 text-saffron/50" />
+          <div className="pointer-events-none absolute bottom-6 -left-6 size-52 rounded-full bg-saffron/20 blur-3xl" />
 
-          <div className="relative aspect-[4/5] w-full overflow-hidden rounded-[2.5rem] border-4 border-card shadow-warm sm:aspect-square">
+          {/* Main photo — slightly narrower, aligned right so the second photo has room on the left */}
+          <div className="relative ml-auto aspect-[4/5] w-[86%] overflow-hidden rounded-[2.5rem] border-4 border-card shadow-warm sm:aspect-square">
             <Image
               src={HERO_IMAGE}
               alt="A professionally catered event spread with beautifully plated dishes"
               fill
               priority
-              sizes="(max-width: 1024px) 90vw, 560px"
+              sizes="(max-width: 1024px) 80vw, 480px"
               className="object-cover"
             />
-            <div className="absolute inset-0 bg-gradient-to-t from-espresso/50 via-transparent to-transparent" />
-            <div className="absolute bottom-5 left-5 rounded-2xl bg-card/95 px-4 py-2.5 shadow-lg backdrop-blur">
-              <p className="font-heading text-sm font-semibold text-espresso">Royal Spice Caterers</p>
-              <p className="flex items-center gap-1 text-[11px] text-muted-foreground">
-                <BadgeCheck className="size-3.5 text-sage" /> Verified Catering Partner
-              </p>
+            <div className="absolute inset-0 bg-gradient-to-t from-espresso/60 via-espresso/5 to-transparent" />
+
+            {/* Verified partner pill — top-left (no longer hidden behind other elements) */}
+            <div className="absolute top-5 left-5 flex items-center gap-2 rounded-full bg-card/95 py-1.5 pr-4 pl-1.5 shadow-sm backdrop-blur">
+              <span className="flex size-6 items-center justify-center rounded-full bg-saffron text-espresso">
+                <BadgeCheck className="size-3.5" />
+              </span>
+              <span className="text-xs font-semibold text-espresso">Verified Catering Partners</span>
             </div>
+
+            {/* Bottom-left inside the main photo stays clean; caption sits bottom-right */}
+            <p className="absolute bottom-5 right-5 text-right text-[11px] leading-tight font-medium tracking-wide text-cream/85 uppercase">
+              Weddings · Corporate
+              <br />
+              Birthdays · Family events
+            </p>
           </div>
 
-          {/* Second, smaller photo */}
-          <div className="absolute -bottom-6 -left-4 hidden w-40 overflow-hidden rounded-2xl border-4 border-background shadow-xl sm:block md:w-48">
-            <div className="relative aspect-square">
+          {/* Second photo — crisp, tilted editorial frame overlapping the bottom-left corner */}
+          <div className="absolute bottom-0 left-0 z-20 hidden w-44 -rotate-3 overflow-hidden rounded-2xl border-4 border-background bg-muted shadow-warm-sm transition-transform duration-500 hover:rotate-0 sm:block md:w-60">
+            <div className="relative aspect-[4/3]">
               <Image
                 src={HERO_IMAGE_SMALL}
                 alt="Elegant wedding reception table setting"
                 fill
-                sizes="200px"
-                className="object-cover"
+                sizes="(max-width: 768px) 176px, 240px"
+                className="object-cover object-center"
               />
+              <span className="pointer-events-none absolute inset-0 bg-gradient-to-t from-espresso/60 via-transparent to-transparent" />
+              <span className="absolute bottom-2.5 left-3 text-[11px] font-semibold tracking-wide text-cream">
+                Weddings &amp; receptions
+              </span>
             </div>
           </div>
 
           {/* Floating trust card */}
-          <div className="animate-floaty absolute -top-5 -right-2 flex items-center gap-3 rounded-2xl border border-border bg-card/95 px-4 py-3 shadow-warm-sm backdrop-blur sm:-right-4">
+          <div className="animate-floaty absolute -top-5 right-0 z-30 flex items-center gap-3 rounded-2xl border border-border bg-card/95 px-4 py-3 shadow-warm-sm backdrop-blur">
             <span className="flex size-10 items-center justify-center rounded-xl bg-saffron text-espresso">
               <Wallet className="size-5" />
             </span>
@@ -163,14 +177,14 @@ export function Hero() {
             </div>
           </div>
 
-          {/* Rating chip */}
-          <div className="animate-floaty-delayed absolute right-4 bottom-20 flex items-center gap-3 rounded-2xl border border-border bg-card/95 p-2 pr-4 shadow-warm-sm backdrop-blur sm:bottom-6">
-            <div className="relative size-12 overflow-hidden rounded-xl">
+          {/* Rating chip — bottom-right, clear of the second photo */}
+          <div className="animate-floaty-delayed absolute right-0 bottom-16 z-30 flex items-center gap-3 rounded-2xl border border-border bg-card/95 p-2 pr-4 shadow-warm-sm backdrop-blur sm:bottom-20 lg:bottom-16">
+            <div className="relative size-11 overflow-hidden rounded-xl">
               <Image
                 src={HERO_IMAGE_THIRD}
                 alt="Chef plating a gourmet dish"
                 fill
-                sizes="48px"
+                sizes="44px"
                 className="object-cover"
               />
             </div>
