@@ -88,16 +88,16 @@ export function ManagerOverview() {
             ) : (
               <>
                 <StatCard title="Total Catering Packages" value={data.totalPackages} icon={Package} iconClassName="bg-accent text-saffron" />
-                <StatCard title="Total Booking Requests" value={data.totalBookings} icon={ClipboardList} hint={`${data.pendingRequests} awaiting your review`} iconClassName="bg-sky-100 text-sky-700" />
-                <StatCard title="Confirmed Bookings" value={data.confirmedBookings} icon={CalendarCheck2} hint="Active events in progress" iconClassName="bg-indigo-100 text-indigo-700" />
-                <StatCard title="Completed Events" value={data.completedEvents} icon={PartyPopper} iconClassName="bg-emerald-100 text-emerald-700" />
-                <StatCard title="Total Revenue" value={formatBDT(data.totalRevenue)} icon={Wallet} hint="Received via verified payments" iconClassName="bg-violet-100 text-violet-700" />
+                <StatCard title="Total Booking Requests" value={data.totalBookings} icon={ClipboardList} hint={`${data.pendingRequests} awaiting your review`} iconClassName="bg-sky-50 text-sky-700" />
+                <StatCard title="Confirmed Bookings" value={data.confirmedBookings} icon={CalendarCheck2} hint="Active events in progress" iconClassName="bg-indigo-50 text-indigo-700" />
+                <StatCard title="Completed Events" value={data.completedEvents} icon={PartyPopper} iconClassName="bg-emerald-50 text-emerald-700" />
+                <StatCard title="Total Revenue" value={formatBDT(data.totalRevenue)} icon={Wallet} hint="Received via verified payments" iconClassName="bg-violet-50 text-violet-700" />
                 <StatCard
                   title="Awaiting Payment"
                   value={formatBDT(data.awaitingPayment.amount)}
                   icon={Clock}
                   hint={`${data.awaitingPayment.count} completed ${data.awaitingPayment.count === 1 ? "event" : "events"} not paid yet`}
-                  iconClassName="bg-amber-100 text-amber-700"
+                  iconClassName="bg-amber-50 text-amber-700"
                 />
               </>
             )}
@@ -229,21 +229,21 @@ export function ManagerOverview() {
                     <Skeleton className="h-32 w-full" />
                   ) : (
                     <>
-                      <div className="rounded-2xl bg-espresso p-4 text-cream">
-                        <p className="text-xs tracking-wide text-cream/60 uppercase">Total Revenue Received</p>
-                        <p className="mt-1 font-heading text-3xl font-semibold">{formatBDT(data.totalRevenue)}</p>
+                      <div className="rounded-lg bg-espresso p-4 text-cream">
+                        <p className="text-[11px] font-medium tracking-[0.12em] text-cream/55 uppercase">Total revenue received</p>
+                        <p className="mt-1.5 font-heading text-[1.75rem] leading-none font-semibold tabular-nums">{formatBDT(data.totalRevenue)}</p>
                       </div>
                       <div className="grid grid-cols-2 gap-3 text-sm">
-                        <div className="rounded-xl border border-border bg-background/60 p-3">
-                          <p className="text-xs text-muted-foreground">Successful Transactions</p>
-                          <p className="mt-1 font-heading text-xl font-semibold">{data.successfulTransactions}</p>
+                        <div className="rounded-lg border border-border bg-background/60 p-3">
+                          <p className="text-xs text-muted-foreground">Successful transactions</p>
+                          <p className="mt-1 font-heading text-xl font-semibold tabular-nums">{data.successfulTransactions}</p>
                         </div>
-                        <div className="rounded-xl border border-border bg-background/60 p-3">
-                          <p className="text-xs text-muted-foreground">Pending Payments</p>
-                          <p className="mt-1 font-heading text-xl font-semibold">{formatBDT(data.awaitingPayment.amount)}</p>
+                        <div className="rounded-lg border border-border bg-background/60 p-3">
+                          <p className="text-xs text-muted-foreground">Pending payments</p>
+                          <p className="mt-1 font-heading text-xl font-semibold tabular-nums">{formatBDT(data.awaitingPayment.amount)}</p>
                         </div>
                       </div>
-                      <p className="rounded-xl bg-muted/70 p-3 text-xs leading-relaxed text-muted-foreground">
+                      <p className="rounded-lg bg-muted/70 p-3 text-xs leading-relaxed text-muted-foreground">
                         Payment status changes only after a verified online payment. Completed events waiting for
                         payment are marked as <strong>Awaiting Payment</strong> until the customer pays.
                       </p>

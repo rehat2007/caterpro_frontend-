@@ -73,7 +73,7 @@ export function AdminOverview() {
         <>
           {/* Flagged issue alert */}
           {data && data.flaggedIssues > 0 ? (
-            <div className="mb-6 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-red-200 bg-red-50 px-5 py-4">
+            <div className="mb-6 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-red-200 bg-red-50/70 px-4 py-3.5">
               <div className="flex items-center gap-3">
                 <span className="flex size-10 items-center justify-center rounded-xl bg-red-100 text-destructive">
                   <ShieldAlert className="size-5" />
@@ -99,12 +99,12 @@ export function AdminOverview() {
               Array.from({ length: 6 }).map((_, index) => <Skeleton key={index} className="h-[104px] w-full rounded-xl" />)
             ) : (
               <>
-                <StatCard title="Total Registered Customers" value={data.totalCustomers} icon={UserRound} iconClassName="bg-sky-100 text-sky-700" />
-                <StatCard title="Total Catering Managers" value={data.totalManagers} icon={Users} iconClassName="bg-indigo-100 text-indigo-700" />
+                <StatCard title="Total Registered Customers" value={data.totalCustomers} icon={UserRound} iconClassName="bg-sky-50 text-sky-700" />
+                <StatCard title="Total Catering Managers" value={data.totalManagers} icon={Users} iconClassName="bg-indigo-50 text-indigo-700" />
                 <StatCard title="Total Catering Packages" value={data.totalPackages} icon={Package} hint={`${data.awaitingPayment.count} completed bookings awaiting payment`} iconClassName="bg-accent text-saffron" />
-                <StatCard title="Total Bookings" value={data.totalBookings} icon={CalendarCheck2} hint={`${data.pendingRequests} pending · ${data.confirmedBookings} confirmed`} iconClassName="bg-amber-100 text-amber-700" />
-                <StatCard title="Total Completed Events" value={data.completedEvents} icon={PartyPopper} iconClassName="bg-emerald-100 text-emerald-700" />
-                <StatCard title="Total Revenue Received" value={formatBDT(data.totalRevenue)} icon={Wallet} hint={`${data.successfulTransactions} successful transactions`} iconClassName="bg-violet-100 text-violet-700" />
+                <StatCard title="Total Bookings" value={data.totalBookings} icon={CalendarCheck2} hint={`${data.pendingRequests} pending · ${data.confirmedBookings} confirmed`} iconClassName="bg-amber-50 text-amber-700" />
+                <StatCard title="Total Completed Events" value={data.completedEvents} icon={PartyPopper} iconClassName="bg-emerald-50 text-emerald-700" />
+                <StatCard title="Total Revenue Received" value={formatBDT(data.totalRevenue)} icon={Wallet} hint={`${data.successfulTransactions} successful transactions`} iconClassName="bg-violet-50 text-violet-700" />
               </>
             )}
           </div>
@@ -233,15 +233,15 @@ export function AdminOverview() {
                 <CardContent className="p-5">
                   <div className="flex items-center gap-2 text-saffron">
                     <AlertTriangle className="size-4" />
-                    <p className="text-xs font-semibold tracking-wide uppercase">Awaiting Payment</p>
+                    <p className="text-[11px] font-semibold tracking-[0.12em] uppercase">Awaiting payment</p>
                   </div>
-                  <p className="mt-2 font-heading text-2xl font-semibold">
+                  <p className="mt-2 font-heading text-[1.7rem] leading-none font-semibold tabular-nums">
                     {data ? formatBDT(data.awaitingPayment.amount) : "—"}
                   </p>
-                  <p className="mt-1 text-xs text-cream/65">
+                  <p className="mt-1.5 text-xs leading-relaxed text-cream/60">
                     {data?.awaitingPayment.count ?? 0} completed bookings have not been paid by the customer yet.
                   </p>
-                  <Button asChild variant="secondary" size="sm" className="mt-4 bg-cream text-espresso hover:bg-cream/90">
+                  <Button asChild size="sm" className="mt-4 bg-saffron text-espresso hover:bg-saffron/90">
                     <Link href="/dashboard/admin/bookings?paymentStatus=unpaid">
                       View unpaid bookings <CalendarDays />
                     </Link>

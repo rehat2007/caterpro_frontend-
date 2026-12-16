@@ -28,7 +28,7 @@ import {
   TableRow,
 } from "@/components/ui/table";
 import { apiGet } from "@/lib/api";
-import { formatBDT, formatDate, getInitials } from "@/lib/format";
+import { formatBDT, formatDate } from "@/lib/format";
 import { useSession } from "@/lib/auth-client";
 import type { Booking, BookingStatus } from "@/types";
 
@@ -55,29 +55,22 @@ export function CustomerOverview() {
 
   return (
     <div>
-      {/* Welcome banner */}
-      <div className="relative mb-6 overflow-hidden rounded-[2rem] bg-espresso p-6 text-cream shadow-warm-sm sm:p-8">
-        <div className="pointer-events-none absolute -top-24 -right-10 size-72 rounded-full bg-saffron/25 blur-3xl" />
-        <div className="pointer-events-none absolute -bottom-24 left-1/3 size-64 rounded-full bg-paprika/20 blur-3xl" />
-        <div className="pattern-dots pointer-events-none absolute top-6 right-8 hidden size-24 text-cream/15 md:block" />
-        <div className="relative flex flex-wrap items-end justify-between gap-5">
-          <div>
-            <p className="inline-flex items-center gap-2 text-[11px] font-semibold tracking-[0.2em] text-saffron uppercase">
-              <span className="h-px w-5 bg-saffron/70" aria-hidden="true" /> Customer Dashboard
-            </p>
-            <h1 className="mt-2.5 font-heading text-3xl font-semibold tracking-tight text-balance sm:text-4xl">
-              Welcome back, {firstName}!
-            </h1>
-            <p className="mt-2 max-w-xl text-sm leading-relaxed text-cream/70">
-              Track your catering bookings, events and payments in one place.
-            </p>
-          </div>
-          <Button asChild className="h-11 bg-saffron px-5 text-espresso shadow-none hover:bg-saffron/90">
-            <Link href="/dashboard/customer/packages">
-              <Plus /> Book Catering
-            </Link>
-          </Button>
+      {/* Page header */}
+      <div className="mb-6 flex flex-wrap items-end justify-between gap-x-4 gap-y-3 border-b border-border pb-5">
+        <div>
+          <p className="text-[11px] font-semibold tracking-[0.16em] text-paprika uppercase">Customer dashboard</p>
+          <h1 className="mt-1.5 font-heading text-[1.65rem] leading-tight font-semibold tracking-tight sm:text-[1.9rem]">
+            Welcome back, {firstName}
+          </h1>
+          <p className="mt-1.5 text-sm text-muted-foreground">
+            Track your catering bookings, events and payments in one place.
+          </p>
         </div>
+        <Button asChild>
+          <Link href="/dashboard/customer/packages">
+            <Plus /> Book Catering
+          </Link>
+        </Button>
       </div>
 
       {isError ? (
@@ -90,10 +83,10 @@ export function CustomerOverview() {
         <>
           {/* Awaiting payment reminder */}
           {data && data.awaitingPayment.count > 0 ? (
-            <div className="mb-6 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-saffron/40 bg-accent px-5 py-4">
+            <div className="mb-6 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-amber-200 bg-amber-50/70 px-4 py-3.5">
               <div className="flex items-center gap-3">
-                <span className="flex size-10 items-center justify-center rounded-xl bg-saffron/20 text-saffron">
-                  <Wallet className="size-5" />
+                <span className="flex size-9 items-center justify-center rounded-lg bg-amber-100 text-amber-700">
+                  <Wallet className="size-4" />
                 </span>
                 <div>
                   <p className="text-sm font-semibold">
@@ -120,10 +113,10 @@ export function CustomerOverview() {
                 ))
               : [
                   { title: "Total Bookings", value: data.totalBookings, icon: CalendarCheck2, cls: "bg-accent text-saffron" },
-                  { title: "Pending Requests", value: data.pendingRequests, icon: CalendarClock, cls: "bg-amber-100 text-amber-700" },
-                  { title: "Confirmed Bookings", value: data.confirmedBookings, icon: CheckCircle2, cls: "bg-sky-100 text-sky-700" },
-                  { title: "Completed Events", value: data.completedEvents, icon: PartyPopper, cls: "bg-emerald-100 text-emerald-700" },
-                  { title: "Total Amount Paid", value: formatBDT(data.totalPaid), icon: Wallet, cls: "bg-violet-100 text-violet-700" },
+                  { title: "Pending Requests", value: data.pendingRequests, icon: CalendarClock, cls: "bg-amber-50 text-amber-700" },
+                  { title: "Confirmed Bookings", value: data.confirmedBookings, icon: CheckCircle2, cls: "bg-sky-50 text-sky-700" },
+                  { title: "Completed Events", value: data.completedEvents, icon: PartyPopper, cls: "bg-emerald-50 text-emerald-700" },
+                  { title: "Total Amount Paid", value: formatBDT(data.totalPaid), icon: Wallet, cls: "bg-violet-50 text-violet-700" },
                 ].map((item) => (
                   <StatCard
                     key={item.title}
@@ -258,16 +251,15 @@ export function CustomerOverview() {
 
               <Card className="gap-0 bg-espresso py-0 text-cream">
                 <CardContent className="p-5">
-                  <p className="font-heading text-lg font-semibold">Planning your next event?</p>
-                  <p className="mt-1 text-sm text-cream/70">
+                  <p className="font-heading text-[15px] font-semibold tracking-tight">Planning your next event?</p>
+                  <p className="mt-1 text-[13px] leading-relaxed text-cream/65">
                     Browse fixed-price packages from verified caterers and book in minutes.
                   </p>
-                  <Button asChild className="mt-4 bg-saffron text-espresso hover:bg-saffron/90">
+                  <Button asChild size="sm" className="mt-4 bg-saffron text-espresso hover:bg-saffron/90">
                     <Link href="/dashboard/customer/packages">
-                      Explore Packages <ArrowRight />
+                      Explore packages <ArrowRight />
                     </Link>
                   </Button>
-                  <p className="mt-3 text-xs text-cream/50">Signed in as {session?.user?.name ?? getInitials(firstName)}</p>
                 </CardContent>
               </Card>
             </div>

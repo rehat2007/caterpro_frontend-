@@ -5,13 +5,13 @@ import { BOOKING_STATUS_LABELS } from "@/lib/constants";
 import type { BookingStatus } from "@/types";
 
 const STATUS_COLORS: Record<string, string> = {
-  pending: "#e08a1e",
-  confirmed: "#3b82f6",
-  preparing: "#6366f1",
-  in_progress: "#f97316",
-  completed: "#16a34a",
-  rejected: "#dc2626",
-  cancelled: "#a8a29e",
+  pending: "#b36a1b",
+  confirmed: "#2563eb",
+  preparing: "#4f46e5",
+  in_progress: "#c2410c",
+  completed: "#15803d",
+  rejected: "#b91c1c",
+  cancelled: "#78716c",
 };
 
 interface StatusDonutProps {
@@ -40,8 +40,8 @@ export function StatusDonut({ data, emptyLabel = "No booking data yet." }: Statu
               nameKey="status"
               innerRadius={50}
               outerRadius={74}
-              paddingAngle={3}
-              cornerRadius={6}
+              paddingAngle={2}
+              cornerRadius={4}
               stroke="none"
             >
               {visible.map((item) => (

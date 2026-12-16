@@ -8,7 +8,6 @@ import { BrandLogo } from "@/components/shared/brand-logo";
 import { NotificationBell } from "@/components/dashboard/notification-bell";
 import { Button } from "@/components/ui/button";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
-import { Badge } from "@/components/ui/badge";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -33,7 +32,7 @@ interface DashboardShellProps {
 
 /**
  * Shared dashboard chrome for Customer, Manager and Admin:
- * responsive sidebar + header with profile menu + main content area.
+ * quiet sidebar + compact top bar (notifications + profile menu) + content area.
  */
 export function DashboardShell({ role, user, children }: DashboardShellProps) {
   const pathname = usePathname();
@@ -54,19 +53,11 @@ export function DashboardShell({ role, user, children }: DashboardShellProps) {
         <BrandLogo href="/" size="sm" />
       </div>
 
-      <div className="px-5 pt-5">
-        <Badge
-          variant="outline"
-          className="border-saffron/40 bg-accent text-[11px] font-semibold tracking-wide text-espresso uppercase"
-        >
-          {roleLabel} Dashboard
-        </Badge>
-      </div>
+      <p className="px-5 pt-5 pb-2 text-[11px] font-semibold tracking-[0.16em] text-muted-foreground uppercase">
+        {roleLabel}
+      </p>
 
-      <nav className="mt-5 flex-1 space-y-1 overflow-y-auto px-3" aria-label="Dashboard navigation">
-        <p className="px-3 pb-2 text-[10px] font-semibold tracking-[0.2em] text-muted-foreground uppercase">
-          Workspace
-        </p>
+      <nav className="flex-1 space-y-0.5 overflow-y-auto px-3" aria-label="Dashboard navigation">
         {navItems.map((item) => {
           const Icon = item.icon;
           const active = isActive(item.href);
@@ -77,38 +68,33 @@ export function DashboardShell({ role, user, children }: DashboardShellProps) {
               onClick={() => setMobileOpen(false)}
               aria-current={active ? "page" : undefined}
               className={cn(
-                "group flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium transition-all",
+                "flex items-center gap-2.5 rounded-md px-2.5 py-2 text-[13.5px] font-medium transition-colors",
                 active
-                  ? "bg-espresso text-cream shadow-md"
-                  : "text-muted-foreground hover:bg-sidebar-accent hover:text-foreground"
+                  ? "bg-sidebar-accent text-foreground"
+                  : "text-muted-foreground hover:bg-sidebar-accent/60 hover:text-foreground"
               )}
             >
-              <Icon
-                className={cn(
-                  "size-4.5 shrink-0 transition-colors",
-                  active ? "text-saffron" : "group-hover:text-paprika"
-                )}
-              />
+              <Icon className={cn("size-4 shrink-0", active ? "text-paprika" : "")} />
               <span className="flex-1">{item.label}</span>
-              {active ? <span className="size-1.5 rounded-full bg-saffron" aria-hidden="true" /> : null}
+              {active ? <span className="size-1.5 rounded-full bg-paprika" aria-hidden="true" /> : null}
             </Link>
           );
         })}
       </nav>
 
-      <div className="space-y-1 border-t border-sidebar-border p-3">
+      <div className="mt-4 border-t border-sidebar-border p-3">
         <Link
           href="/"
-          className="flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium text-muted-foreground transition-colors hover:bg-sidebar-accent hover:text-foreground"
+          className="flex items-center gap-2.5 rounded-md px-2.5 py-2 text-[13.5px] font-medium text-muted-foreground transition-colors hover:bg-sidebar-accent/60 hover:text-foreground"
         >
-          <ArrowLeft className="size-4.5" /> Back to Website
+          <ArrowLeft className="size-4" /> Back to Website
         </Link>
         <button
           type="button"
           onClick={() => logout("/")}
-          className="flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium text-destructive transition-colors hover:bg-red-50"
+          className="flex w-full items-center gap-2.5 rounded-md px-2.5 py-2 text-[13.5px] font-medium text-muted-foreground transition-colors hover:bg-red-50 hover:text-destructive"
         >
-          <LogOut className="size-4.5" /> Log out
+          <LogOut className="size-4" /> Log out
         </button>
       </div>
     </div>
@@ -117,13 +103,13 @@ export function DashboardShell({ role, user, children }: DashboardShellProps) {
   return (
     <div className="min-h-screen bg-background">
       {/* Fixed desktop sidebar */}
-      <aside className="fixed inset-y-0 left-0 z-40 hidden w-64 border-r border-sidebar-border bg-gradient-to-b from-sidebar via-sidebar to-secondary/60 lg:block">
+      <aside className="fixed inset-y-0 left-0 z-40 hidden w-64 border-r border-sidebar-border bg-sidebar lg:block">
         {sidebar}
       </aside>
 
       <div className="flex min-h-screen min-w-0 flex-col lg:pl-64">
-        {/* Sticky top header */}
-        <header className="sticky top-0 z-30 flex h-16 items-center justify-between gap-3 border-b border-border bg-background/80 px-4 shadow-xs backdrop-blur-md sm:px-6 lg:px-8">
+        {/* Compact top bar */}
+        <header className="sticky top-0 z-30 flex h-14 items-center justify-between gap-3 border-b border-border bg-background/95 px-4 backdrop-blur-sm sm:px-6 lg:px-8">
           <div className="flex items-center gap-2">
             {/* Mobile sidebar trigger */}
             <Sheet open={mobileOpen} onOpenChange={setMobileOpen}>
@@ -132,34 +118,32 @@ export function DashboardShell({ role, user, children }: DashboardShellProps) {
                   <Menu className="size-5" />
                 </Button>
               </SheetTrigger>
-              <SheetContent side="left" className="w-[280px] bg-sidebar p-0">
+              <SheetContent side="left" className="w-[268px] bg-sidebar p-0">
                 <SheetHeader className="sr-only">
                   <SheetTitle>Dashboard navigation</SheetTitle>
                 </SheetHeader>
                 {sidebar}
               </SheetContent>
             </Sheet>
-            <p className="text-sm font-medium text-muted-foreground">
-              {roleLabel} workspace
-            </p>
+            <p className="text-[13px] font-medium text-muted-foreground">{roleLabel} workspace</p>
           </div>
 
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-1">
             <NotificationBell />
             <DropdownMenu>
               <DropdownMenuTrigger asChild>
                 <button
                   type="button"
-                  className="flex items-center gap-2 rounded-full border border-border bg-card py-1 pr-3 pl-1 transition-colors hover:bg-muted"
+                  className="ml-1 flex items-center gap-2 rounded-lg border border-border bg-card py-1 pr-2.5 pl-1 transition-colors hover:bg-muted"
                   aria-label="Open profile menu"
                 >
-                  <Avatar className="size-8">
+                  <Avatar className="size-7">
                     {user.image ? <AvatarImage src={user.image} alt={user.name} /> : null}
-                    <AvatarFallback className="bg-espresso text-xs text-cream">
+                    <AvatarFallback className="bg-espresso text-[11px] text-cream">
                       {getInitials(user.name)}
                     </AvatarFallback>
                   </Avatar>
-                  <span className="hidden max-w-32 truncate text-sm font-medium sm:block">
+                  <span className="hidden max-w-32 truncate text-[13px] font-medium sm:block">
                     {user.name}
                   </span>
                 </button>
@@ -188,7 +172,7 @@ export function DashboardShell({ role, user, children }: DashboardShellProps) {
         </header>
 
         {/* Page content */}
-        <main className="flex-1 p-4 sm:p-6 lg:p-8">{children}</main>
+        <main className="flex-1 px-4 py-6 sm:px-6 lg:px-8 lg:py-8">{children}</main>
       </div>
     </div>
   );
