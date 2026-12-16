@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { ArrowRight, Facebook, Instagram, Linkedin, Mail, MapPin, Phone } from "lucide-react";
+import { ArrowRight, Mail, MapPin, Phone } from "lucide-react";
 import { toast } from "sonner";
 import { BrandLogo } from "@/components/shared/brand-logo";
 import { Button } from "@/components/ui/button";
@@ -18,6 +18,33 @@ function XIcon({ className }: { className?: string }) {
   );
 }
 
+/** Brand icons are drawn inline because the icon library no longer ships social logos. */
+function FacebookIcon({ className }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" className={className}>
+      <path d="M13.5 21v-7.5h2.6l.4-3h-3V8.6c0-.9.25-1.5 1.55-1.5h1.55V4.4c-.3-.04-1.2-.13-2.3-.13-2.3 0-3.85 1.4-3.85 3.95v2.28H8v3h2.45V21h3.05z" />
+    </svg>
+  );
+}
+
+function InstagramIcon({ className }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true" className={className}>
+      <rect x="3.5" y="3.5" width="17" height="17" rx="5" />
+      <circle cx="12" cy="12" r="3.8" />
+      <circle cx="17.2" cy="6.8" r="1" fill="currentColor" stroke="none" />
+    </svg>
+  );
+}
+
+function LinkedInIcon({ className }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" className={className}>
+      <path d="M6.94 8.5H4.2V20h2.74V8.5zM5.57 4a1.6 1.6 0 1 0 0 3.2 1.6 1.6 0 0 0 0-3.2zM20 13.3c0-3-1.6-4.4-3.74-4.4-1.72 0-2.5.95-2.93 1.62V8.5h-2.74V20h2.74v-6.1c0-1.62.3-3.18 2.3-3.18 1.97 0 2 1.84 2 3.28V20H20v-6.7z" />
+    </svg>
+  );
+}
+
 const SERVICE_LINKS = [
   { label: "Wedding Catering", slug: "wedding-catering" },
   { label: "Corporate Catering", slug: "corporate-catering" },
@@ -27,9 +54,9 @@ const SERVICE_LINKS = [
 ];
 
 const SOCIAL_LINKS = [
-  { label: "Facebook", href: "https://facebook.com", icon: Facebook },
-  { label: "Instagram", href: "https://instagram.com", icon: Instagram },
-  { label: "LinkedIn", href: "https://linkedin.com", icon: Linkedin },
+  { label: "Facebook", href: "https://facebook.com", icon: FacebookIcon },
+  { label: "Instagram", href: "https://instagram.com", icon: InstagramIcon },
+  { label: "LinkedIn", href: "https://linkedin.com", icon: LinkedInIcon },
   { label: "X", href: "https://x.com", icon: null },
 ];
 
