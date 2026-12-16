@@ -80,10 +80,8 @@ export function RegisterForm() {
 
   return (
     <div>
-      <p className="inline-flex items-center gap-2 text-xs font-semibold tracking-[0.2em] text-paprika uppercase">
-        <span className="h-px w-6 bg-paprika/60" aria-hidden="true" /> Join CaterPro
-      </p>
-      <h1 className="mt-3 font-heading text-3xl font-semibold tracking-tight">Create your account</h1>
+      <p className="text-[11px] font-semibold tracking-[0.16em] text-paprika uppercase">New to CaterPro</p>
+      <h1 className="mt-2 font-heading text-[1.8rem] leading-tight font-semibold tracking-tight">Create your account</h1>
       <p className="mt-2 text-sm text-muted-foreground">
         Join CaterPro as a customer to book catering for your events.
       </p>
@@ -91,7 +89,7 @@ export function RegisterForm() {
       {formError ? (
         <div
           role="alert"
-          className="mt-6 flex items-start gap-2.5 rounded-xl border border-destructive/25 bg-red-50 px-4 py-3 text-sm text-red-700"
+          className="mt-5 flex items-start gap-2.5 rounded-lg border border-destructive/20 bg-red-50 px-3.5 py-2.5 text-sm text-red-700"
         >
           <AlertCircle className="mt-0.5 size-4 shrink-0" />
           <span>{formError}</span>
@@ -190,7 +188,7 @@ export function RegisterForm() {
           ) : null}
         </div>
 
-        <Button type="submit" className="h-11 w-full" disabled={isSubmitting || googleLoading}>
+        <Button type="submit" className="h-10 w-full" disabled={isSubmitting || googleLoading}>
           {isSubmitting ? (
             <>
               <Spinner /> Creating account…
@@ -205,16 +203,14 @@ export function RegisterForm() {
 
       <div className="my-5 flex items-center gap-3">
         <span className="h-px flex-1 bg-border" />
-        <span className="text-xs font-medium tracking-wide text-muted-foreground uppercase">
-          or sign up with
-        </span>
+        <span className="text-xs text-muted-foreground">or sign up with</span>
         <span className="h-px flex-1 bg-border" />
       </div>
 
       <Button
         type="button"
         variant="outline"
-        className="h-11 w-full"
+        className="h-10 w-full"
         onClick={handleGoogle}
         disabled={isSubmitting || googleLoading}
       >
@@ -222,7 +218,7 @@ export function RegisterForm() {
         Continue with Google
       </Button>
 
-      <p className="mt-8 text-center text-sm text-muted-foreground">
+      <p className="mt-7 border-t border-border pt-5 text-center text-sm text-muted-foreground">
         Already have an account?{" "}
         <Link
           href={next ? `/login?next=${encodeURIComponent(next)}` : "/login"}

@@ -55,22 +55,21 @@ export function ContactForm() {
   }
 
   return (
-    <div className="relative overflow-hidden rounded-3xl border border-border bg-card p-6 shadow-sm sm:p-8">
-      <div className="absolute inset-x-0 top-0 h-1.5 bg-gradient-to-r from-saffron via-paprika to-sage" />
-      <h2 className="font-heading text-2xl font-semibold tracking-tight">Send us a message</h2>
+    <div className="rounded-xl border border-border bg-card p-5 sm:p-6">
+      <h2 className="font-heading text-xl font-semibold tracking-tight">Send us a message</h2>
       <p className="mt-1 text-sm text-muted-foreground">
         Fill in the form and our team will reply within one business day.
       </p>
 
       {formError ? (
-        <div role="alert" className="mt-5 flex items-start gap-2.5 rounded-xl border border-destructive/25 bg-red-50 px-4 py-3 text-sm text-red-700">
+        <div role="alert" className="mt-5 flex items-start gap-2.5 rounded-lg border border-destructive/20 bg-red-50 px-3.5 py-2.5 text-sm text-red-700">
           <AlertCircle className="mt-0.5 size-4 shrink-0" />
           <span>{formError}</span>
         </div>
       ) : null}
 
       {sent ? (
-        <div role="status" className="mt-5 flex items-start gap-2.5 rounded-xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm text-emerald-800">
+        <div role="status" className="mt-5 flex items-start gap-2.5 rounded-lg border border-emerald-200 bg-emerald-50 px-3.5 py-2.5 text-sm text-emerald-800">
           <CheckCircle2 className="mt-0.5 size-4 shrink-0" />
           <span>Thanks for reaching out! Your message has been received — we&apos;ll be in touch soon.</span>
         </div>
@@ -108,7 +107,7 @@ export function ContactForm() {
           {errors.message ? <p className="text-xs text-destructive">{errors.message.message}</p> : null}
         </div>
 
-        <Button type="submit" className="h-11 px-6" disabled={isSubmitting}>
+        <Button type="submit" className="h-10 px-4" disabled={isSubmitting}>
           {isSubmitting ? (
             <>
               <Spinner /> Sending…

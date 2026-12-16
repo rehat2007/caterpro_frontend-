@@ -20,20 +20,16 @@ export function UnauthorizedContent() {
   const role = (user?.role ?? "customer") as UserRole;
 
   return (
-    <section className="relative flex flex-1 items-center justify-center overflow-hidden px-4 py-20 sm:px-6">
-      <div className="pattern-grid pointer-events-none absolute inset-0 opacity-60 [mask-image:radial-gradient(ellipse_at_center,black,transparent_75%)]" />
-      <div className="pointer-events-none absolute -top-20 right-1/4 size-72 rounded-full bg-saffron/10 blur-3xl" />
-      <div className="pointer-events-none absolute -bottom-24 left-1/4 size-72 rounded-full bg-paprika/10 blur-3xl" />
-      <div className="relative w-full max-w-lg overflow-hidden rounded-[2rem] border border-border bg-card px-6 py-12 text-center shadow-warm-sm sm:px-10">
-        <div className="absolute inset-x-0 top-0 h-1.5 bg-gradient-to-r from-paprika via-saffron to-sage" />
-        <span className="mx-auto flex size-16 items-center justify-center rounded-2xl bg-red-50 text-destructive ring-1 ring-red-200">
-          {deactivated ? <ShieldX className="size-8" /> : <ShieldAlert className="size-8" />}
+    <section className="flex flex-1 items-center justify-center px-4 py-20 sm:px-6">
+      <div className="w-full max-w-lg rounded-xl border border-border bg-card px-6 py-10 text-center sm:px-10">
+        <span className="mx-auto flex size-12 items-center justify-center rounded-lg border border-red-200 bg-red-50 text-destructive">
+          {deactivated ? <ShieldX className="size-6" /> : <ShieldAlert className="size-6" />}
         </span>
 
-        <p className="mt-6 text-xs font-semibold tracking-[0.2em] text-paprika uppercase">
+        <p className="mt-5 text-[11px] font-semibold tracking-[0.16em] text-paprika uppercase">
           {deactivated ? "Account deactivated" : "403 — Access denied"}
         </p>
-        <h1 className="mt-2 font-heading text-3xl font-semibold tracking-tight">
+        <h1 className="mt-2 font-heading text-[1.7rem] leading-tight font-semibold tracking-tight">
           {deactivated ? "Your partner account is inactive" : "You don't have access to this page"}
         </h1>
         <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
@@ -42,15 +38,15 @@ export function UnauthorizedContent() {
             : "This area is reserved for a different type of CaterPro account. If you think this is a mistake, sign in with the right account or head back to your own dashboard."}
         </p>
 
-        <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
-          <Button asChild variant="outline" className="h-10 px-5">
+        <div className="mt-7 flex flex-wrap items-center justify-center gap-2">
+          <Button asChild variant="outline">
             <Link href="/">
               <ArrowLeft /> Back to Home
             </Link>
           </Button>
 
           {user && !deactivated ? (
-            <Button asChild className="h-10 px-5">
+            <Button asChild>
               <Link href={ROLE_HOME[role]}>
                 <LayoutDashboard /> Go to My Dashboard
               </Link>
@@ -58,11 +54,11 @@ export function UnauthorizedContent() {
           ) : null}
 
           {user ? (
-            <Button variant="ghost" className="h-10 px-5" onClick={() => logout("/login")}>
+            <Button variant="ghost" onClick={() => logout("/login")}>
               <LogOut /> Sign out
             </Button>
           ) : (
-            <Button asChild className="h-10 px-5">
+            <Button asChild>
               <Link href="/login">Sign in</Link>
             </Button>
           )}

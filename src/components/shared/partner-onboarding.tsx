@@ -82,10 +82,8 @@ export function PartnerOnboarding() {
         {/* LEFT: pitch */}
         <div>
           <Reveal>
-            <p className="inline-flex items-center gap-2 text-xs font-semibold tracking-[0.2em] text-paprika uppercase">
-              <span className="h-px w-6 bg-paprika/60" aria-hidden="true" /> Become a catering partner
-            </p>
-            <h1 className="mt-3 font-heading text-4xl leading-[1.1] font-semibold tracking-tight text-balance sm:text-5xl">
+            <p className="text-[11px] font-semibold tracking-[0.16em] text-paprika uppercase">Become a catering partner</p>
+            <h1 className="mt-2.5 font-heading text-[2.2rem] leading-[1.1] font-semibold tracking-tight text-balance sm:text-[2.75rem]">
               Put your catering business in front of event hosts
             </h1>
             <p className="mt-4 max-w-xl text-base leading-relaxed text-muted-foreground">
@@ -94,14 +92,14 @@ export function PartnerOnboarding() {
             </p>
           </Reveal>
 
-          <div className="mt-8 space-y-4">
+          <div className="mt-8 space-y-5">
             {BENEFITS.map((benefit, index) => {
               const Icon = benefit.icon;
               return (
                 <Reveal key={benefit.title} delay={index * 0.07}>
-                  <div className="group flex items-start gap-3.5 rounded-3xl border border-border bg-card p-4 shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:border-saffron/40 hover:shadow-warm-sm">
-                    <span className="flex size-11 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-accent to-secondary text-paprika ring-1 ring-saffron/20 transition-transform duration-300 group-hover:scale-105">
-                      <Icon className="size-5" />
+                  <div className="flex items-start gap-3.5 border-b border-border pb-4 last:border-0 last:pb-0">
+                    <span className="flex size-9 shrink-0 items-center justify-center rounded-lg border border-border bg-card text-paprika">
+                      <Icon className="size-4" />
                     </span>
                     <div>
                       <p className="font-semibold">{benefit.title}</p>
@@ -114,17 +112,14 @@ export function PartnerOnboarding() {
           </div>
 
           <Reveal delay={0.2}>
-            <h2 className="mt-10 flex items-center gap-3 font-heading text-2xl font-semibold tracking-tight">
-              How it works
-            </h2>
-            <span aria-hidden="true" className="mt-3 block h-1 w-10 rounded-full bg-gradient-to-r from-saffron to-paprika" />
-            <div className="mt-4 grid gap-4 sm:grid-cols-3">
+            <h2 className="mt-10 font-heading text-xl font-semibold tracking-tight">How it works</h2>
+            <div className="mt-4 grid gap-5 sm:grid-cols-3">
               {STEPS.map((step) => {
                 const Icon = step.icon;
                 return (
-                  <div key={step.title} className="rounded-2xl border border-border bg-card p-4 shadow-xs transition-colors hover:border-saffron/40">
-                    <span className="flex size-9 items-center justify-center rounded-xl bg-accent text-paprika">
-                      <Icon className="size-4.5" />
+                  <div key={step.title} className="border-t border-border pt-4">
+                    <span className="flex size-8 items-center justify-center rounded-lg border border-border bg-card text-paprika">
+                      <Icon className="size-4" />
                     </span>
                     <p className="mt-2 text-sm font-semibold">{step.title}</p>
                     <p className="mt-1 text-xs leading-relaxed text-muted-foreground">{step.text}</p>
@@ -137,15 +132,14 @@ export function PartnerOnboarding() {
 
         {/* RIGHT: application / status card */}
         <Reveal delay={0.1} className="lg:sticky lg:top-24">
-          <Card className="gap-0 overflow-hidden py-0 shadow-warm-sm">
-            <div className="h-1.5 w-full bg-gradient-to-r from-saffron via-paprika to-sage" />
-            <CardHeader className="border-b border-border px-5 py-4">
+          <Card className="gap-0 py-0">
+            <CardHeader className="border-b border-border">
               <CardTitle className="text-base">Catering Partner Application</CardTitle>
               <CardDescription>
                 Catering Manager accounts are created only after approval by a CaterPro admin.
               </CardDescription>
             </CardHeader>
-            <CardContent className="p-5 sm:p-6">
+            <CardContent>
               {sessionPending ? (
                 <div className="space-y-3">
                   <Skeleton className="h-5 w-40" />

@@ -12,8 +12,8 @@ export default function Loading() {
       </div>
       <div className="grid w-full max-w-3xl grid-cols-1 gap-4 sm:grid-cols-3" aria-hidden="true">
         {[0, 1, 2].map((item) => (
-          <div key={item} className="space-y-3 rounded-2xl border border-border bg-card p-4">
-            <div className="aspect-[16/10] animate-pulse rounded-xl bg-muted" />
+          <div key={item} className="space-y-3 rounded-xl border border-border bg-card p-4">
+            <div className="aspect-[16/10] animate-pulse rounded-lg bg-muted" />
             <div className="h-4 w-2/3 animate-pulse rounded bg-muted" />
             <div className="h-3 w-full animate-pulse rounded bg-muted" />
           </div>
