@@ -158,3 +158,94 @@
     scroll-behavior: auto;
   }
 }
+
+/* ---------- react-big-calendar theme tweaks (manager event calendar) ---------- */
+.caterpro-calendar .rbc-calendar {
+  font-family: inherit;
+  color: var(--foreground);
+}
+
+.caterpro-calendar .rbc-toolbar {
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+}
+
+.caterpro-calendar .rbc-toolbar-label {
+  font-family: var(--font-fraunces), serif;
+  font-size: 1.15rem;
+  font-weight: 600;
+}
+
+.caterpro-calendar .rbc-toolbar button {
+  border-color: var(--border);
+  border-radius: 0.5rem;
+  color: var(--foreground);
+  background-color: var(--card);
+  font-size: 0.8rem;
+  padding: 0.35rem 0.7rem;
+}
+
+.caterpro-calendar .rbc-toolbar button:hover {
+  background-color: var(--muted);
+  color: var(--foreground);
+}
+
+.caterpro-calendar .rbc-toolbar button.rbc-active,
+.caterpro-calendar .rbc-toolbar button.rbc-active:hover {
+  background-color: var(--espresso);
+  border-color: var(--espresso);
+  color: var(--cream);
+}
+
+.caterpro-calendar .rbc-month-view,
+.caterpro-calendar .rbc-time-view,
+.caterpro-calendar .rbc-agenda-view table {
+  border-color: var(--border);
+  border-radius: 0.75rem;
+  overflow: hidden;
+  background-color: var(--card);
+}
+
+.caterpro-calendar .rbc-header,
+.caterpro-calendar .rbc-time-header-content,
+.caterpro-calendar .rbc-day-bg,
+.caterpro-calendar .rbc-month-row,
+.caterpro-calendar .rbc-time-content,
+.caterpro-calendar .rbc-timeslot-group,
+.caterpro-calendar .rbc-agenda-view table.rbc-agenda-table td,
+.caterpro-calendar .rbc-agenda-view table.rbc-agenda-table th {
+  border-color: var(--border);
+}
+
+.caterpro-calendar .rbc-header {
+  padding: 0.5rem 0;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--muted-foreground);
+}
+
+.caterpro-calendar .rbc-off-range-bg {
+  background-color: var(--muted);
+}
+
+.caterpro-calendar .rbc-today {
+  background-color: var(--accent);
+}
+
+.caterpro-calendar .rbc-date-cell {
+  padding: 4px 6px;
+  font-size: 0.8rem;
+}
+
+.caterpro-calendar .rbc-show-more {
+  color: var(--paprika);
+  font-size: 0.72rem;
+  font-weight: 600;
+}
+
+.caterpro-calendar .rbc-agenda-view table.rbc-agenda-table {
+  color: var(--foreground);
+}
+
