@@ -73,6 +73,14 @@ export function AiAssistantWidget() {
     if (open) setTimeout(() => inputRef.current?.focus(), 150);
   }, [open]);
 
+  // Auto-grow the textarea as the user types (up to 120px) and shrink back after sending.
+  useEffect(() => {
+    const el = inputRef.current;
+    if (!el) return;
+    el.style.height = "auto";
+    el.style.height = `${Math.min(el.scrollHeight, 120)}px`;
+  }, [input, open]);
+
   async function sendMessage(rawText: string) {
     const text = rawText.trim();
     if (!text || loading) return;
@@ -274,18 +282,18 @@ export function AiAssistantWidget() {
                 value={input}
                 onChange={(event) => setInput(event.target.value)}
                 onKeyDown={handleKeyDown}
-                placeholder="Ask about packages, menus, budgets or payment..."
-                className="max-h-28 min-h-10 flex-1 resize-none rounded-xl border border-input bg-background px-3 py-2.5 text-sm outline-none placeholder:text-muted-foreground focus-visible:border-saffron focus-visible:ring-2 focus-visible:ring-saffron/30"
+                placeholder="Ask about packages or budgets..."
+                className="max-h-[120px] min-h-11 flex-1 resize-none overflow-y-auto rounded-2xl border border-input bg-background px-3.5 py-2.5 text-sm leading-5 shadow-xs outline-none placeholder:text-muted-foreground/75 focus-visible:border-saffron focus-visible:ring-3 focus-visible:ring-saffron/25 disabled:opacity-60"
                 disabled={loading}
               />
               <Button
                 type="submit"
                 size="icon"
-                className="size-10 shrink-0 bg-saffron text-espresso hover:bg-saffron/90"
+                className="size-11 shrink-0 rounded-2xl bg-saffron text-espresso shadow-sm hover:bg-saffron/90 disabled:bg-secondary disabled:text-muted-foreground disabled:opacity-100"
                 disabled={loading || !input.trim()}
                 aria-label="Send message"
               >
-                {loading ? <Spinner /> : <Send className="size-4" />}
+                {loading ? <Spinner /> : <Send className="size-4.5" />}
               </Button>
             </div>
             <p className="mt-2 text-center text-[10px] text-muted-foreground">
