@@ -57,8 +57,8 @@ export function ManagerProfile() {
     return (
       <div className="space-y-6">
         <Skeleton className="h-9 w-64" />
-        <Skeleton className="h-80 w-full rounded-2xl" />
-        <Skeleton className="h-72 w-full rounded-2xl" />
+        <Skeleton className="h-80 w-full rounded-xl" />
+        <Skeleton className="h-72 w-full rounded-xl" />
       </div>
     );
   }

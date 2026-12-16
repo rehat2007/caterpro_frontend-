@@ -234,7 +234,7 @@ export function BookingRequestModal({ pkg, open, onOpenChange }: BookingRequestM
           </div>
 
           {/* Live total — display only. The backend recalculates the real amount. */}
-          <div className="rounded-xl border border-saffron/30 bg-accent/70 p-4">
+          <div className="rounded-xl border border-border bg-accent/60 p-4">
             <div className="flex items-center justify-between text-sm">
               <span className="text-muted-foreground">
                 {formatBDT(pkg.pricePerPerson)} × {Number.isFinite(guestValue) && guestValue > 0 ? guestValue : 0} guests

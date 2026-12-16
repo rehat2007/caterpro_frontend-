@@ -90,7 +90,7 @@ export function Hero() {
         <Reveal delay={0.12}>
           <div className="grid grid-cols-12 gap-3 sm:gap-4">
             {/* Main photo */}
-            <div className="relative col-span-8 aspect-[4/5] overflow-hidden rounded-2xl bg-muted">
+            <div className="relative col-span-8 aspect-[4/5] overflow-hidden rounded-xl bg-muted">
               <Image
                 src={HERO_IMAGE}
                 alt="A professionally catered event spread with beautifully plated dishes"

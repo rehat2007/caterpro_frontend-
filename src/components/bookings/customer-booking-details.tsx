@@ -310,7 +310,7 @@ export function CustomerBookingDetails({ id }: { id: string }) {
                         done
                           ? "border-sage bg-sage text-cream"
                           : current
-                            ? "border-saffron bg-saffron text-espresso"
+                            ? "border-espresso bg-espresso text-cream"
                             : "border-border bg-card text-muted-foreground"
                       )}
                     >
@@ -372,7 +372,7 @@ export function CustomerBookingDetails({ id }: { id: string }) {
 
       {/* Issue banner */}
       {booking.issue?.isFlagged && booking.issue.status !== "none" ? (
-        <div className="flex items-start gap-3 rounded-2xl border border-amber-300 bg-amber-50 p-4 text-sm text-amber-900">
+        <div className="flex items-start gap-3 rounded-xl border border-amber-300 bg-amber-50 p-4 text-sm text-amber-900">
           <Flag className="mt-0.5 size-4 shrink-0" />
           <div>
             <p className="font-semibold">
@@ -759,13 +759,13 @@ function BookingDetailsSkeleton() {
   return (
     <div className="space-y-6">
       <Skeleton className="h-8 w-56" />
-      <Skeleton className="h-24 w-full rounded-2xl" />
+      <Skeleton className="h-24 w-full rounded-xl" />
       <Skeleton className="h-10 w-72" />
       <div className="grid gap-6 lg:grid-cols-3">
-        <Skeleton className="h-96 w-full rounded-2xl lg:col-span-2" />
+        <Skeleton className="h-96 w-full rounded-xl lg:col-span-2" />
         <div className="space-y-6">
-          <Skeleton className="h-52 w-full rounded-2xl" />
-          <Skeleton className="h-56 w-full rounded-2xl" />
+          <Skeleton className="h-52 w-full rounded-xl" />
+          <Skeleton className="h-56 w-full rounded-xl" />
         </div>
       </div>
     </div>

@@ -324,7 +324,7 @@ export function PackageForm({
           {fields.map((field, index) => {
             const itemErrors = errors.menuItems?.[index];
             return (
-              <div key={field.id} className="rounded-2xl border border-border bg-background/50 p-4">
+              <div key={field.id} className="rounded-xl border border-border bg-background/50 p-4">
                 <div className="flex items-start gap-4">
                   {/* Item image */}
                   <Controller

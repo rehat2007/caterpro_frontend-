@@ -19,7 +19,7 @@ export function PartnerCta() {
     <section className="py-16 sm:py-20">
       <div className="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
         <Reveal>
-          <div className="overflow-hidden rounded-2xl bg-espresso text-cream">
+          <div className="overflow-hidden rounded-xl bg-espresso text-cream">
             <div className="grid items-center gap-10 p-7 sm:p-10 lg:grid-cols-[1.05fr_0.95fr] lg:gap-12 lg:p-12">
               <div>
                 <p className="text-[11px] font-semibold tracking-[0.16em] text-saffron uppercase">

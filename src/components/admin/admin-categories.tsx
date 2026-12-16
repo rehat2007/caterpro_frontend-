@@ -160,7 +160,7 @@ export function AdminCategories() {
 
       {categoriesQuery.isPending ? (
         <div className="grid gap-5 sm:grid-cols-2 xl:grid-cols-3">
-          {[0, 1, 2].map((i) => <Skeleton key={i} className="h-64 w-full rounded-2xl" />)}
+          {[0, 1, 2].map((i) => <Skeleton key={i} className="h-64 w-full rounded-xl" />)}
         </div>
       ) : categoriesQuery.isError ? (
         <ErrorState title="Couldn't load categories" onRetry={() => categoriesQuery.refetch()} />
@@ -260,7 +260,7 @@ export function AdminCategories() {
                       "flex size-10 items-center justify-center rounded-xl border transition-colors",
                       form.icon === name
                         ? "border-espresso bg-espresso text-cream"
-                        : "border-border bg-card text-muted-foreground hover:border-saffron hover:text-foreground"
+                        : "border-border bg-card text-muted-foreground hover:border-foreground/40 hover:text-foreground"
                     )}
                   >
                     <Icon className="size-4.5" />

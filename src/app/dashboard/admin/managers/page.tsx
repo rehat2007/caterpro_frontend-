@@ -12,7 +12,7 @@ export default function AdminManagersPage() {
         <div className="space-y-4">
           <Skeleton className="h-9 w-64" />
           <Skeleton className="h-10 w-80" />
-          <Skeleton className="h-80 w-full rounded-2xl" />
+          <Skeleton className="h-80 w-full rounded-xl" />
         </div>
       }
     >

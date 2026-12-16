@@ -95,7 +95,7 @@ export function BookingDetailsDialog({ booking, open, onOpenChange, footer }: Bo
             ) : null}
 
             {/* Price breakdown (read-only) */}
-            <div className="rounded-xl border border-saffron/30 bg-accent/60 p-4 text-sm">
+            <div className="rounded-xl border border-border bg-accent/60 p-4 text-sm">
               <div className="flex items-center justify-between gap-3">
                 <span className="text-muted-foreground">
                   {formatBDT(booking.packageSnapshot.pricePerPerson)} × {booking.guestCount} guests

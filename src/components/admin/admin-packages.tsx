@@ -350,7 +350,7 @@ export function AdminPackages() {
                 </DialogDescription>
               </DialogHeader>
 
-              <div className="relative aspect-[16/9] overflow-hidden rounded-2xl bg-muted">
+              <div className="relative aspect-[16/9] overflow-hidden rounded-xl bg-muted">
                 <Image src={viewTarget.image} alt={viewTarget.name} fill sizes="640px" className="object-cover" />
               </div>
 

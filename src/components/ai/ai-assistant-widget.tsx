@@ -172,13 +172,13 @@ export function AiAssistantWidget() {
         <div
           role="dialog"
           aria-label="CaterPro Assistant chat"
-          className="fixed right-4 bottom-24 z-50 flex h-[560px] max-h-[calc(100vh-7.5rem)] w-[calc(100vw-2rem)] max-w-[390px] flex-col overflow-hidden rounded-3xl border border-border bg-card shadow-2xl sm:right-6"
+          className="fixed right-4 bottom-24 z-50 flex h-[560px] max-h-[calc(100vh-7.5rem)] w-[calc(100vw-2rem)] max-w-[390px] flex-col overflow-hidden rounded-xl border border-border bg-card shadow-xl sm:right-6"
         >
           {/* Header */}
           <div className="flex items-center justify-between gap-3 bg-espresso px-4 py-3.5 text-cream">
             <div className="flex items-center gap-3">
-              <span className="flex size-10 items-center justify-center rounded-xl bg-saffron text-espresso">
-                <Sparkles className="size-5" />
+              <span className="flex size-9 items-center justify-center rounded-lg bg-saffron text-espresso">
+                <Sparkles className="size-4" />
               </span>
               <div>
                 <p className="font-heading text-base leading-tight font-semibold">CaterPro Assistant</p>
@@ -211,14 +211,14 @@ export function AiAssistantWidget() {
           <div ref={scrollRef} className="flex-1 space-y-3 overflow-y-auto bg-background/60 p-4">
             {messages.map((message) =>
               message.role === "user" ? (
-                <div key={message.id} className="ml-auto max-w-[85%] rounded-2xl rounded-br-sm bg-espresso px-3.5 py-2.5 text-sm leading-relaxed whitespace-pre-wrap text-cream">
+                <div key={message.id} className="ml-auto max-w-[85%] rounded-lg rounded-br-sm bg-espresso px-3.5 py-2.5 text-sm leading-relaxed whitespace-pre-wrap text-cream">
                   {message.content}
                 </div>
               ) : (
                 <div
                   key={message.id}
                   className={cn(
-                    "mr-auto max-w-[92%] rounded-2xl rounded-bl-sm border px-3.5 py-2.5 text-sm leading-relaxed",
+                    "mr-auto max-w-[92%] rounded-lg rounded-bl-sm border px-3.5 py-2.5 text-sm leading-relaxed",
                     message.error
                       ? "border-destructive/25 bg-red-50 text-red-700"
                       : "border-border bg-card text-foreground"
@@ -244,7 +244,7 @@ export function AiAssistantWidget() {
 
             {/* Typing indicator */}
             {loading ? (
-              <div className="mr-auto flex w-fit items-center gap-2 rounded-2xl rounded-bl-sm border border-border bg-card px-3.5 py-2.5 text-sm text-muted-foreground">
+              <div className="mr-auto flex w-fit items-center gap-2 rounded-lg rounded-bl-sm border border-border bg-card px-3.5 py-2.5 text-sm text-muted-foreground">
                 <Spinner className="size-3.5 text-saffron" />
                 CaterPro Assistant is thinking…
               </div>
@@ -259,7 +259,7 @@ export function AiAssistantWidget() {
                     key={suggestion}
                     type="button"
                     onClick={() => sendMessage(suggestion)}
-                    className="rounded-xl border border-border bg-card px-3 py-2 text-left text-xs font-medium text-foreground transition-colors hover:border-saffron hover:bg-accent/60"
+                    className="rounded-lg border border-border bg-card px-3 py-2 text-left text-xs font-medium text-foreground transition-colors hover:border-foreground/30 hover:bg-muted"
                   >
                     {suggestion}
                   </button>
@@ -283,13 +283,13 @@ export function AiAssistantWidget() {
                 onChange={(event) => setInput(event.target.value)}
                 onKeyDown={handleKeyDown}
                 placeholder="Ask about packages or budgets..."
-                className="max-h-[120px] min-h-11 flex-1 resize-none overflow-y-auto rounded-2xl border border-input bg-background px-3.5 py-2.5 text-sm leading-5 shadow-xs outline-none placeholder:text-muted-foreground/75 focus-visible:border-saffron focus-visible:ring-3 focus-visible:ring-saffron/25 disabled:opacity-60"
+                className="max-h-[120px] min-h-11 flex-1 resize-none overflow-y-auto rounded-lg border border-input bg-background px-3 py-2.5 text-sm leading-5 outline-none placeholder:text-muted-foreground/70 focus-visible:border-foreground/35 focus-visible:ring-2 focus-visible:ring-foreground/10 disabled:opacity-60"
                 disabled={loading}
               />
               <Button
                 type="submit"
                 size="icon"
-                className="size-11 shrink-0 rounded-2xl bg-saffron text-espresso shadow-sm hover:bg-saffron/90 disabled:bg-secondary disabled:text-muted-foreground disabled:opacity-100"
+                className="size-11 shrink-0 rounded-lg bg-saffron text-espresso hover:bg-saffron/90 disabled:bg-secondary disabled:text-muted-foreground disabled:opacity-100"
                 disabled={loading || !input.trim()}
                 aria-label="Send message"
               >
@@ -308,7 +308,7 @@ export function AiAssistantWidget() {
         type="button"
         onClick={() => setOpen((value) => !value)}
         aria-label={open ? "Close CaterPro Assistant" : "Open CaterPro Assistant"}
-        className="fixed right-4 bottom-5 z-50 flex size-14 items-center justify-center rounded-full bg-espresso text-cream shadow-xl ring-4 ring-saffron/30 transition-transform hover:scale-105 hover:bg-espresso/95 sm:right-6"
+        className="fixed right-4 bottom-5 z-50 flex size-13 items-center justify-center rounded-full bg-espresso text-cream shadow-lg transition-transform hover:scale-105 hover:bg-espresso/95 sm:right-6"
       >
         {open ? <X className="size-6" /> : <MessageCircle className="size-6" />}
         {!open ? (

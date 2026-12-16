@@ -80,7 +80,7 @@ export function ImageUploadField({
           onClick={() => inputRef.current?.click()}
           disabled={uploading}
           className={cn(
-            "flex flex-col items-center justify-center gap-1.5 rounded-xl border-2 border-dashed border-border bg-muted/40 text-muted-foreground transition-colors hover:border-saffron hover:bg-accent/40 hover:text-foreground",
+            "flex flex-col items-center justify-center gap-1.5 rounded-xl border-2 border-dashed border-border bg-muted/40 text-muted-foreground transition-colors hover:border-foreground/40 hover:bg-accent/40 hover:text-foreground",
             compact ? "size-24" : "aspect-[16/10] w-full max-w-sm"
           )}
         >

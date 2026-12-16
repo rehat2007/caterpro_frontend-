@@ -63,7 +63,7 @@ export function PackageDetails({ id }: { id: string }) {
     if (notFound) {
       return (
         <section className="mx-auto flex w-full max-w-xl flex-col items-center px-4 py-24 text-center">
-          <span className="flex size-16 items-center justify-center rounded-2xl bg-accent text-saffron">
+          <span className="flex size-16 items-center justify-center rounded-xl bg-accent text-saffron">
             <SearchX className="size-8" />
           </span>
           <h1 className="mt-6 font-heading text-3xl font-semibold tracking-tight">Package not found</h1>

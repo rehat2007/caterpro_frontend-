@@ -149,7 +149,7 @@ export function PartnerOnboarding() {
                 </div>
               ) : !user ? (
                 <div className="text-center">
-                  <span className="mx-auto flex size-14 items-center justify-center rounded-2xl bg-accent text-saffron">
+                  <span className="mx-auto flex size-12 items-center justify-center rounded-lg bg-accent text-saffron">
                     <Store className="size-7" />
                   </span>
                   <h3 className="mt-4 font-heading text-xl font-semibold">Sign in to apply</h3>
@@ -170,7 +170,7 @@ export function PartnerOnboarding() {
                 </div>
               ) : role === "manager" ? (
                 <div className="text-center">
-                  <span className="mx-auto flex size-14 items-center justify-center rounded-2xl bg-emerald-100 text-emerald-700">
+                  <span className="mx-auto flex size-12 items-center justify-center rounded-lg bg-emerald-50 text-emerald-700">
                     <BadgeCheck className="size-7" />
                   </span>
                   <h3 className="mt-4 font-heading text-xl font-semibold">
@@ -191,7 +191,7 @@ export function PartnerOnboarding() {
                 </div>
               ) : role === "admin" ? (
                 <div className="text-center">
-                  <span className="mx-auto flex size-14 items-center justify-center rounded-2xl bg-accent text-saffron">
+                  <span className="mx-auto flex size-12 items-center justify-center rounded-lg bg-accent text-saffron">
                     <BadgeCheck className="size-7" />
                   </span>
                   <h3 className="mt-4 font-heading text-xl font-semibold">You&apos;re signed in as an Admin</h3>
@@ -274,7 +274,7 @@ function CustomerApplication({ userEmail, userName, userPhone }: { userEmail: st
   if (latest?.status === "pending") {
     return (
       <div>
-        <span className="mx-auto flex size-14 items-center justify-center rounded-2xl bg-amber-100 text-amber-700">
+        <span className="mx-auto flex size-12 items-center justify-center rounded-lg bg-amber-50 text-amber-700">
           <Clock className="size-7" />
         </span>
         <h3 className="mt-4 text-center font-heading text-xl font-semibold">Application under review</h3>
@@ -325,7 +325,7 @@ function CustomerApplication({ userEmail, userName, userPhone }: { userEmail: st
           </div>
         </div>
       ) : (
-        <p className="mb-5 flex items-start gap-2 rounded-xl border border-saffron/30 bg-accent/60 p-3 text-xs leading-relaxed text-espresso">
+        <p className="mb-5 flex items-start gap-2 rounded-xl border border-border bg-accent/60 p-3 text-xs leading-relaxed text-espresso">
           <CheckCircle2 className="mt-0.5 size-4 shrink-0 text-saffron" />
           Applying as <span className="font-semibold">{userName}</span> ({userEmail}). Once approved, your account is
           upgraded to a Catering Manager with a business profile.
