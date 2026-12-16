@@ -43,6 +43,7 @@ export default function AboutPage() {
       {/* Intro */}
       <section className="relative overflow-hidden border-b border-border/70 bg-card/50">
         <div className="pointer-events-none absolute -top-20 right-0 size-80 rounded-full bg-saffron/15 blur-3xl" />
+        <div className="pattern-dots pointer-events-none absolute top-10 right-10 hidden size-28 text-saffron/50 lg:block" />
         <div className="relative mx-auto w-full max-w-7xl px-4 py-16 sm:px-6 lg:px-8 lg:py-20">
           <Reveal className="max-w-3xl">
             <span className="inline-flex items-center gap-2 rounded-full border border-saffron/30 bg-accent px-3.5 py-1.5 text-xs font-semibold text-espresso">
@@ -108,6 +109,29 @@ export default function AboutPage() {
         </div>
       </section>
 
+      {/* Facts band */}
+      <section className="pb-6">
+        <div className="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
+          <Reveal>
+            <dl className="grid gap-6 rounded-3xl border border-border bg-card p-6 shadow-sm sm:grid-cols-3 sm:divide-x sm:divide-border sm:p-8">
+              {[
+                { value: "5+", label: "Catering categories", hint: "Weddings, corporate events, birthdays, outdoor & family gatherings" },
+                { value: "3", label: "Dedicated dashboards", hint: "One each for customers, catering managers and platform admins" },
+                { value: "৳0", label: "Advance payment", hint: "Pay the full amount online only after the event is completed" },
+              ].map((item) => (
+                <div key={item.label} className="px-1 sm:px-6">
+                  <dt className="text-[11px] font-semibold tracking-[0.16em] text-muted-foreground uppercase">
+                    {item.label}
+                  </dt>
+                  <dd className="mt-1 font-heading text-4xl font-semibold tracking-tight text-espresso">{item.value}</dd>
+                  <dd className="mt-1.5 text-xs leading-relaxed text-muted-foreground">{item.hint}</dd>
+                </div>
+              ))}
+            </dl>
+          </Reveal>
+        </div>
+      </section>
+
       {/* Values */}
       <section className="bg-card/50 py-16 sm:py-20">
         <div className="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
@@ -123,7 +147,7 @@ export default function AboutPage() {
               const Icon = value.icon;
               return (
                 <Reveal key={value.title} delay={index * 0.08} className="h-full">
-                  <article className="flex h-full flex-col rounded-2xl border border-border bg-card p-6 shadow-sm">
+                  <article className="flex h-full flex-col rounded-3xl border border-border bg-card p-6 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-saffron/40 hover:shadow-warm-sm">
                     <span className="flex size-11 items-center justify-center rounded-xl bg-accent text-paprika">
                       <Icon className="size-5" />
                     </span>

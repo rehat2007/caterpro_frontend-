@@ -21,6 +21,10 @@ export default function AuthLayout({ children }: { children: React.ReactNode }) 
           className="object-cover opacity-25"
         />
         <div className="absolute inset-0 bg-gradient-to-t from-espresso via-espresso/70 to-espresso/40" />
+        <div className="pattern-dots pointer-events-none absolute top-10 right-10 size-32 text-cream/15" />
+        <div className="pointer-events-none absolute -bottom-24 -left-24 size-72 rounded-full bg-saffron/20 blur-3xl" />
+        <div className="pattern-dots pointer-events-none absolute top-10 right-10 size-32 text-cream/15" />
+        <div className="pointer-events-none absolute -bottom-24 -left-24 size-72 rounded-full bg-saffron/20 blur-3xl" />
 
         <div className="relative">
           <BrandLogo variant="light" href="/" />
@@ -37,6 +41,20 @@ export default function AuthLayout({ children }: { children: React.ReactNode }) 
             Explore fixed-price catering packages from verified professionals, request
             bookings for your events, and pay only after the service is delivered.
           </p>
+          <ul className="mt-6 flex flex-wrap gap-2 text-xs font-medium text-cream/85">
+            {["Fixed-price packages", "Pay after completion", "PDF quotations"].map((item) => (
+              <li key={item} className="rounded-full border border-cream/15 bg-cream/5 px-3 py-1.5 backdrop-blur">
+                {item}
+              </li>
+            ))}
+          </ul>
+          <ul className="mt-6 flex flex-wrap gap-2 text-xs font-medium text-cream/85">
+            {["Fixed-price packages", "Pay after completion", "PDF quotations"].map((item) => (
+              <li key={item} className="rounded-full border border-cream/15 bg-cream/5 px-3 py-1.5 backdrop-blur">
+                {item}
+              </li>
+            ))}
+          </ul>
         </div>
 
         <p className="relative text-xs text-cream/50">
@@ -44,7 +62,8 @@ export default function AuthLayout({ children }: { children: React.ReactNode }) 
         </p>
       </aside>
 
-      <main className="flex flex-col items-center justify-center px-4 py-10 sm:px-8">
+      <main className="relative flex flex-col items-center justify-center px-4 py-10 sm:px-8">
+        <div className="pointer-events-none absolute -top-24 -right-16 size-72 rounded-full bg-saffron/10 blur-3xl" />
         <div className="mb-8 lg:hidden">
           <BrandLogo />
         </div>

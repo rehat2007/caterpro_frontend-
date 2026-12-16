@@ -82,7 +82,9 @@ export function PartnerOnboarding() {
         {/* LEFT: pitch */}
         <div>
           <Reveal>
-            <p className="text-xs font-semibold tracking-[0.2em] text-paprika uppercase">Become a catering partner</p>
+            <p className="inline-flex items-center gap-2 text-xs font-semibold tracking-[0.2em] text-paprika uppercase">
+              <span className="h-px w-6 bg-paprika/60" aria-hidden="true" /> Become a catering partner
+            </p>
             <h1 className="mt-3 font-heading text-4xl leading-[1.1] font-semibold tracking-tight text-balance sm:text-5xl">
               Put your catering business in front of event hosts
             </h1>
@@ -97,8 +99,8 @@ export function PartnerOnboarding() {
               const Icon = benefit.icon;
               return (
                 <Reveal key={benefit.title} delay={index * 0.07}>
-                  <div className="flex items-start gap-3.5 rounded-2xl border border-border bg-card p-4 shadow-sm">
-                    <span className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-accent text-saffron">
+                  <div className="group flex items-start gap-3.5 rounded-3xl border border-border bg-card p-4 shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:border-saffron/40 hover:shadow-warm-sm">
+                    <span className="flex size-11 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-accent to-secondary text-paprika ring-1 ring-saffron/20 transition-transform duration-300 group-hover:scale-105">
                       <Icon className="size-5" />
                     </span>
                     <div>
@@ -112,13 +114,18 @@ export function PartnerOnboarding() {
           </div>
 
           <Reveal delay={0.2}>
-            <h2 className="mt-10 font-heading text-2xl font-semibold tracking-tight">How it works</h2>
+            <h2 className="mt-10 flex items-center gap-3 font-heading text-2xl font-semibold tracking-tight">
+              How it works
+            </h2>
+            <span aria-hidden="true" className="mt-3 block h-1 w-10 rounded-full bg-gradient-to-r from-saffron to-paprika" />
             <div className="mt-4 grid gap-4 sm:grid-cols-3">
               {STEPS.map((step) => {
                 const Icon = step.icon;
                 return (
-                  <div key={step.title} className="rounded-2xl border border-border bg-card/60 p-4">
-                    <Icon className="size-5 text-paprika" />
+                  <div key={step.title} className="rounded-2xl border border-border bg-card p-4 shadow-xs transition-colors hover:border-saffron/40">
+                    <span className="flex size-9 items-center justify-center rounded-xl bg-accent text-paprika">
+                      <Icon className="size-4.5" />
+                    </span>
                     <p className="mt-2 text-sm font-semibold">{step.title}</p>
                     <p className="mt-1 text-xs leading-relaxed text-muted-foreground">{step.text}</p>
                   </div>
@@ -130,7 +137,8 @@ export function PartnerOnboarding() {
 
         {/* RIGHT: application / status card */}
         <Reveal delay={0.1} className="lg:sticky lg:top-24">
-          <Card className="gap-0 py-0">
+          <Card className="gap-0 overflow-hidden py-0 shadow-warm-sm">
+            <div className="h-1.5 w-full bg-gradient-to-r from-saffron via-paprika to-sage" />
             <CardHeader className="border-b border-border px-5 py-4">
               <CardTitle className="text-base">Catering Partner Application</CardTitle>
               <CardDescription>

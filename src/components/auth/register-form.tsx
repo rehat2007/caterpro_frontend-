@@ -80,7 +80,10 @@ export function RegisterForm() {
 
   return (
     <div>
-      <h1 className="font-heading text-3xl font-semibold tracking-tight">Create your account</h1>
+      <p className="inline-flex items-center gap-2 text-xs font-semibold tracking-[0.2em] text-paprika uppercase">
+        <span className="h-px w-6 bg-paprika/60" aria-hidden="true" /> Join CaterPro
+      </p>
+      <h1 className="mt-3 font-heading text-3xl font-semibold tracking-tight">Create your account</h1>
       <p className="mt-2 text-sm text-muted-foreground">
         Join CaterPro as a customer to book catering for your events.
       </p>
@@ -187,7 +190,7 @@ export function RegisterForm() {
           ) : null}
         </div>
 
-        <Button type="submit" className="h-10 w-full" disabled={isSubmitting || googleLoading}>
+        <Button type="submit" className="h-11 w-full" disabled={isSubmitting || googleLoading}>
           {isSubmitting ? (
             <>
               <Spinner /> Creating account…
@@ -211,7 +214,7 @@ export function RegisterForm() {
       <Button
         type="button"
         variant="outline"
-        className="h-10 w-full"
+        className="h-11 w-full"
         onClick={handleGoogle}
         disabled={isSubmitting || googleLoading}
       >

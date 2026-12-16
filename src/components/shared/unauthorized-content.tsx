@@ -20,9 +20,13 @@ export function UnauthorizedContent() {
   const role = (user?.role ?? "customer") as UserRole;
 
   return (
-    <section className="flex flex-1 items-center justify-center px-4 py-20 sm:px-6">
-      <div className="w-full max-w-lg rounded-3xl border border-border bg-card px-6 py-12 text-center shadow-sm sm:px-10">
-        <span className="mx-auto flex size-16 items-center justify-center rounded-2xl bg-red-50 text-destructive">
+    <section className="relative flex flex-1 items-center justify-center overflow-hidden px-4 py-20 sm:px-6">
+      <div className="pattern-grid pointer-events-none absolute inset-0 opacity-60 [mask-image:radial-gradient(ellipse_at_center,black,transparent_75%)]" />
+      <div className="pointer-events-none absolute -top-20 right-1/4 size-72 rounded-full bg-saffron/10 blur-3xl" />
+      <div className="pointer-events-none absolute -bottom-24 left-1/4 size-72 rounded-full bg-paprika/10 blur-3xl" />
+      <div className="relative w-full max-w-lg overflow-hidden rounded-[2rem] border border-border bg-card px-6 py-12 text-center shadow-warm-sm sm:px-10">
+        <div className="absolute inset-x-0 top-0 h-1.5 bg-gradient-to-r from-paprika via-saffron to-sage" />
+        <span className="mx-auto flex size-16 items-center justify-center rounded-2xl bg-red-50 text-destructive ring-1 ring-red-200">
           {deactivated ? <ShieldX className="size-8" /> : <ShieldAlert className="size-8" />}
         </span>
 

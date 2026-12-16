@@ -55,7 +55,8 @@ export function ContactForm() {
   }
 
   return (
-    <div className="rounded-2xl border border-border bg-card p-6 shadow-sm sm:p-8">
+    <div className="relative overflow-hidden rounded-3xl border border-border bg-card p-6 shadow-sm sm:p-8">
+      <div className="absolute inset-x-0 top-0 h-1.5 bg-gradient-to-r from-saffron via-paprika to-sage" />
       <h2 className="font-heading text-2xl font-semibold tracking-tight">Send us a message</h2>
       <p className="mt-1 text-sm text-muted-foreground">
         Fill in the form and our team will reply within one business day.
@@ -107,7 +108,7 @@ export function ContactForm() {
           {errors.message ? <p className="text-xs text-destructive">{errors.message.message}</p> : null}
         </div>
 
-        <Button type="submit" className="h-10 px-5" disabled={isSubmitting}>
+        <Button type="submit" className="h-11 px-6" disabled={isSubmitting}>
           {isSubmitting ? (
             <>
               <Spinner /> Sending…
