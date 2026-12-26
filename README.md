@@ -6,8 +6,8 @@
 
 ## Live Site
 
-- **Live URL:** `https://<your-vercel-domain>` _(add after deploying)_
-- **Backend API:** `https://<your-render-domain>/api` _(add after deploying)_
+- **Live URL:** https://caterpro-frontend.vercel.app
+- **Backend API:** https://caterpro-backend-uxe3.onrender.com/api
 
 ## Demo Accounts
 
@@ -16,8 +16,10 @@ Seeded with `npm run seed` in the backend repository (change these for submissio
 | Role | Email | Password |
 |---|---|---|
 | Admin | `admin@caterpro.com` | `Admin@12345` |
-| Catering Manager | `manager@caterpro.com` | `Manager@12345` |
+| Catering Manager (Royal Spice Caterers) | `manager@caterpro.com` | `Manager@12345` |
+| Catering Manager (Shahi Dawat Catering) | `manager2@caterpro.com` | `Manager@12345` |
 | Customer | `customer@caterpro.com` | `Customer@12345` |
+| Additional demo customers | `rafiq@caterpro.com`, `nusrat@caterpro.com`, `karim@caterpro.com` | `Reviewer@12345` |
 
 ## Key Features
 
@@ -137,9 +139,9 @@ Stripe does not support BDT or Bangladesh-based merchants, so the booking page s
 ## Deployment (Vercel)
 
 1. Import this repository in Vercel (framework preset: Next.js; root directory: repository root).
-2. Add all environment variables from the table above (production values: `BETTER_AUTH_URL` and `NEXT_PUBLIC_APP_URL` = your Vercel URL, `NEXT_PUBLIC_API_URL` = `https://<backend-url>/api`).
-3. Add the production redirect URI `https://<your-vercel-domain>/api/auth/callback/google` to the Google OAuth client.
-4. In the backend, set `BETTER_AUTH_URL` and `FRONTEND_URL` to the same Vercel URL so JWKS verification and CORS work.
+2. Add all environment variables from the table above (production values: `BETTER_AUTH_URL` and `NEXT_PUBLIC_APP_URL` = `https://caterpro-frontend.vercel.app`, `NEXT_PUBLIC_API_URL` = `https://caterpro-backend-uxe3.onrender.com/api`).
+3. Add the production redirect URI `https://caterpro-frontend.vercel.app/api/auth/callback/google` to the Google OAuth client.
+4. In the backend, set `BETTER_AUTH_URL` and `FRONTEND_URL` to the same Vercel URL (`https://caterpro-frontend.vercel.app`) so JWKS verification and CORS work.
 
 ## npm Packages Used
 
